@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="description" content="여러 플랫폼에 동시에 뜬 핫키워드를 분야별로 모아 보여 주는 실시간 순위 — Hotnow">
+<title>Hotnow — 지금 뜨는 핫키워드</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
+  --key:#000000; --on-key:#FFFFFF;
+  --hot:#D92D20; --hot-soft:#FEECEB;
+  --r-card:20px; --r-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+    --hot:#FF7A70; --hot-soft:rgb(255 122 112 / .16);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; line-height:1.4;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+a{color:inherit; text-decoration:none}
+
+.wrap{max-width:1040px; margin:0 auto; padding:14px 10px 28px}
+@media (min-width:760px){ .wrap{padding:28px 28px 48px} }
+
+/* ── header ─────────────────────────────── */
+.top{padding:2px 4px 12px}
+@media (min-width:760px){ .top{padding:0 2px 20px} }
+.top h1{margin:0; font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; text-wrap:balance}
+@media (min-width:760px){ .top h1{font-size:32px} }
+.tagline{margin:6px 0 0; font-size:13px; color:var(--quiet); line-height:1.45; text-wrap:balance}
+@media (min-width:760px){ .tagline{font-size:14.5px} }
+.meta{margin:8px 0 0; font-size:12px; color:var(--faint); display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center}
+.meta .sep{opacity:.6}
+.meta .legend{color:var(--quiet)}
+
+/* ── 2-column app: left rail + keyword panel ── */
+.app{display:grid; grid-template-columns:88px minmax(0,1fr); gap:8px; align-items:start}
+@media (min-width:760px){ .app{grid-template-columns:224px minmax(0,1fr); gap:22px} }
+
+/* left rail */
+.rail{position:sticky; top:10px; display:flex; flex-direction:column; gap:4px; max-height:calc(100dvh - 20px); overflow:auto; scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  width:100%; min-height:48px; padding:5px 3px; border-radius:var(--r-sm);
+  color:var(--quiet); font-size:12px; font-weight:600; letter-spacing:-.01em;
+  transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.tab .em{font-size:15px; line-height:1.15}
+.tab .nm{line-height:1.15; text-align:center}
+.tab .top10{font-size:9px; font-weight:700; letter-spacing:.02em; color:var(--faint)}
+.tab[aria-current="true"]{background:var(--key); color:var(--on-key)}
+.tab[aria-current="true"] .top10{color:var(--on-key); opacity:.72}
+.tab:active{transform:scale(.97)}
+@media (hover:hover){ .tab:not([aria-current="true"]):hover{background:var(--fill); color:var(--text)} }
+@media (min-width:760px){
+  .rail{gap:2px; top:24px; max-height:calc(100dvh - 48px)}
+  .tab{flex-direction:row; justify-content:flex-start; gap:10px; min-height:46px; padding:0 14px; font-size:15px}
+  .tab .em{font-size:17px}
+  .tab .nm{text-align:left}
+  .tab .top10{font-size:10px; margin-left:auto}
+}
+
+/* main panel */
+.panel{background:var(--card); border-radius:var(--r-card); padding:12px 12px 10px; min-width:0}
+@media (min-width:760px){ .panel{padding:20px 24px 16px} }
+.panel-head{display:flex; align-items:baseline; gap:8px; margin:0 0 6px; padding:0 2px}
+.panel-head h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.02em}
+.panel-head .sub{font-size:12px; color:var(--faint)}
+@media (min-width:760px){
+  .panel-head h2{font-size:24px}
+  .panel-head .sub{font-size:13px}
+}
+
+.list{list-style:none; margin:0; padding:0}
+.row{
+  display:grid; grid-template-columns:20px minmax(0,1fr) auto; align-items:center;
+  column-gap:8px; min-height:48px; padding:5px 2px;
+}
+@media (min-width:760px){ .row{grid-template-columns:26px minmax(0,1fr) auto; column-gap:12px; min-height:52px; padding:6px 4px} }
+.rank{
+  font-size:12.5px; font-weight:700; color:var(--faint); text-align:center;
+  font-variant-numeric:tabular-nums; align-self:center;
+}
+@media (min-width:760px){ .rank{font-size:14px} }
+.row:nth-child(-n+3) .rank{color:var(--text)}
+.kw{
+  display:inline-flex; align-items:baseline; gap:4px; flex-wrap:wrap;
+  font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.3;
+  min-height:32px; align-content:center;
+  transition:opacity .12s ease-out;
+}
+.kw:active{opacity:.55}
+@media (hover:hover){ .kw:hover{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px} }
+@media (min-width:760px){ .kw{font-size:19px} }
+.up{font-size:12px; font-weight:800; color:var(--hot); line-height:1; transform:translateY(-1px)}
+@media (min-width:760px){ .up{font-size:13px} }
+.side{display:flex; flex-direction:column; align-items:flex-end; gap:2px; align-self:center}
+.badge{
+  display:inline-block; white-space:nowrap; font-size:10.5px; font-weight:600;
+  border-radius:999px; padding:3px 7px; line-height:1.2; color:var(--faint); font-variant-numeric:tabular-nums;
+}
+.badge.b2{background:var(--fill); color:var(--text)}
+.badge.b3{background:var(--hot); color:#fff; font-weight:700}
+@media (prefers-color-scheme: dark){ .badge.b3{color:#1A0F0E} }
+@media (min-width:760px){ .badge{font-size:12px; padding:4px 9px} }
+.sectag{font-size:10px; color:var(--faint); line-height:1.1; padding-right:2px}
+@media (min-width:760px){ .sectag{font-size:11px} }
+
+.more{
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  width:100%; min-height:44px; margin-top:4px; border-radius:var(--r-sm);
+  background:var(--fill); color:var(--text); font-size:13.5px; font-weight:600;
+  transition:transform .12s ease-out, opacity .15s ease-out;
+}
+.more:active{transform:scale(.98)}
+.more[hidden]{display:none}
+.empty{padding:22px 6px 18px; text-align:center; color:var(--quiet); font-size:14px}
+.err{padding:22px 6px; text-align:center; color:var(--quiet); font-size:14px}
+.err button{margin-top:10px; min-height:44px; padding:0 18px; border-radius:var(--r-sm); background:var(--key); color:var(--on-key); font-weight:700}
+.foot{margin:10px 2px 0; font-size:11px; color:var(--faint); line-height:1.5}
+@media (min-width:760px){ .foot{font-size:12px} }
+.skeleton{height:48px; border-radius:var(--r-sm); background:var(--fill); margin:6px 0; opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Hotnow</h1>
+    <p class="tagline">지금 사람들이 찾는 핫키워드 — 여러 플랫폼에 동시에 뜬 게 진짜 키워드</p>
+    <p class="meta">
+      <span id="updated">불러오는 중…</span>
+      <span class="sep">·</span>
+      <span class="legend" id="legend">구글 트렌드 · X · 네이버 뉴스 · 다음 뉴스</span>
+    </p>
+  </header>
+
+  <main class="app">
+    <nav class="rail" id="rail" aria-label="분야 선택"></nav>
+    <section class="panel" aria-live="polite">
+      <div class="panel-head">
+        <h2 id="sec-title">전체</h2>
+        <span class="sub" id="sec-sub">전체 핫 TOP 10</span>
+      </div>
+      <ol class="list" id="list"></ol>
+      <button type="button" class="more" id="more" hidden>더 보기</button>
+      <p class="foot">각 소스의 공개 순위를 모아 자체 방식으로 순위를 매긴 참고용 정보예요. 키워드를 누르면 네이버 뉴스 검색으로 이동합니다.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SRC_LABEL = {google:'구글 트렌드', x:'X', naver:'네이버 뉴스', daum:'다음 뉴스'};
+  var state = {data:null, sector:'all', expanded:false, error:false};
+
+  var railEl = document.getElementById('rail');
+  var listEl = document.getElementById('list');
+  var moreEl = document.getElementById('more');
+  var titleEl = document.getElementById('sec-title');
+  var subEl = document.getElementById('sec-sub');
+  var updatedEl = document.getElementById('updated');
+  var legendEl = document.getElementById('legend');
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function naverUrl(kw){ return 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(kw); }
+
+  function relTime(iso){
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    var diff = Math.max(0, Date.now() - t);
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return '방금 전';
+    if (m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + '시간 전';
+    var d = Math.floor(h / 24);
+    return d + '일 전';
+  }
+  function hhmm(iso){
+    try{
+      return new Date(iso).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', hour12:false});
+    }catch(e){ return ''; }
+  }
+
+  function renderUpdated(){
+    if (!state.data) return;
+    var iso = state.data.updated_at;
+    updatedEl.textContent = '마지막 갱신 ' + relTime(iso) + ' (' + hhmm(iso) + ')';
+  }
+
+  function renderLegend(){
+    if (!state.data) return;
+    var s = state.data.sources || {};
+    var keys = state.data.sources_ok || Object.keys(s);
+    var parts = [];
+    for (var i=0;i<keys.length;i++){
+      var k = keys[i];
+      if (s[k] && s[k].label) parts.push(s[k].label + ' ' + s[k].n);
+    }
+    if (parts.length) legendEl.textContent = parts.join(' · ');
+  }
+
+  function sectorList(){
+    var out = [{id:'all', name:'전체', emoji:'', top10:true}];
+    if (state.data && state.data.sectors) {
+      for (var i=0;i<state.data.sectors.length;i++){
+        var s = state.data.sectors[i];
+        out.push({id:s.id, name:s.name, emoji:s.emoji || '', top10:false});
+      }
+    }
+    return out;
+  }
+
+  function renderRail(){
+    var items = sectorList();
+    var html = '';
+    for (var i=0;i<items.length;i++){
+      var it = items[i];
+      var cur = (it.id === state.sector);
+      html += '<button type="button" class="tab" data-sector="' + esc(it.id) + '"' + (cur ? ' aria-current="true"' : '') + '>'
+            + (it.emoji ? '<span class="em" aria-hidden="true">' + esc(it.emoji) + '</span>' : '')
+            + '<span class="nm">' + esc(it.name) + '</span>'
+            + (it.top10 ? '<span class="top10">TOP 10</span>' : '')
+            + '</button>';
+    }
+    railEl.innerHTML = html;
+  }
+
+  function currentItems(){
+    if (!state.data) return [];
+    if (state.sector === 'all') return state.data.top || [];
+    var secs = state.data.sectors || [];
+    for (var i=0;i<secs.length;i++){
+      if (secs[i].id === state.sector) return secs[i].items || [];
+    }
+    return [];
+  }
+  function currentSector(){
+    if (!state.data) return null;
+    if (state.sector === 'all') return null;
+    var secs = state.data.sectors || [];
+    for (var i=0;i<secs.length;i++) if (secs[i].id === state.sector) return secs[i];
+    return null;
+  }
+
+  function badgeHtml(n){
+    if (n >= 3) return '<span class="badge b3">' + n + '곳 동시 🔥</span>';
+    if (n === 2) return '<span class="badge b2">2곳 동시</span>';
+    return '<span class="badge b1">1곳</span>';
+  }
+
+  function rowHtml(it, idx, showSector){
+    var kw = esc(it.kw);
+    var srcTxt = (it.sources || []).map(function(s){ return SRC_LABEL[s] || s; }).join(' · ');
+    var tip = srcTxt ? (srcTxt + (typeof it.score === 'number' ? ' · 점수 ' + it.score : '')) : '';
+    var up = it.trend ? '<span class="up" title="지금 상승 중" aria-label="상승">↑</span>' : '';
+    var side = badgeHtml(it.n || 1);
+    if (showSector && it.sector) side += '<span class="sectag">' + esc(it.sector) + '</span>';
+    return '<li class="row">'
+      + '<span class="rank">' + (idx + 1) + '</span>'
+      + '<a class="kw" href="' + naverUrl(it.kw) + '" target="_blank" rel="noopener" title="' + esc(tip) + '">' + kw + up + '</a>'
+      + '<span class="side">' + side + '</span>'
+      + '</li>';
+  }
+
+  function renderPanel(){
+    var items = currentItems();
+    var sec = currentSector();
+    var isAll = (state.sector === 'all');
+    titleEl.textContent = isAll ? '전체' : (sec ? sec.name : '전체');
+    subEl.textContent = isAll ? '지금 가장 많이 겹친 키워드' : '핫키워드';
+    listEl.innerHTML = '';
+    moreEl.hidden = true;
+
+    if (!items.length){
+      listEl.innerHTML = '<li class="empty">지금은 잠잠해요</li>';
+      return;
+    }
+    var visible = items;
+    if (!isAll) {
+      var limit = state.expanded ? 10 : 5;
+      visible = items.slice(0, limit);
+      if (items.length > 5) {
+        moreEl.hidden = false;
+        moreEl.textContent = state.expanded ? '접기' : '더 보기 (' + Math.min(items.length, 10) + '개)';
+      }
+    } else {
+      visible = items.slice(0, 10);
+    }
+    var html = '';
+    for (var i=0;i<visible.length;i++) html += rowHtml(visible[i], i, isAll);
+    listEl.innerHTML = html;
+  }
+
+  function renderError(){
+    listEl.innerHTML = '<li class="err">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.<br><button type="button" id="retry">다시 불러오기</button></li>';
+    var b = document.getElementById('retry');
+    if (b) b.addEventListener('click', load);
+    moreEl.hidden = true;
+  }
+
+  function renderAll(){
+    renderRail();
+    renderPanel();
+    renderUpdated();
+    renderLegend();
+  }
+
+  function selectSector(id){
+    if (state.sector === id) return;
+    state.sector = id;
+    state.expanded = false;
+    renderRail();
+    renderPanel();
+  }
+
+  railEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tab') : null;
+    if (b && b.dataset.sector) selectSector(b.dataset.sector);
+  });
+  moreEl.addEventListener('click', function(){
+    state.expanded = !state.expanded;
+    renderPanel();
+  });
+
+  function load(){
+    if (!state.data) {
+      listEl.innerHTML = '<li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>';
+    }
+    var url = 'data/hotnow.json?t=' + Date.now();
+    fetch(url, {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        state.data = d;
+        state.error = false;
+        renderAll();
+      })
+      .catch(function(err){
+        state.error = true;
+        renderError();
+        if (!state.data) updatedEl.textContent = '데이터를 불러오지 못했어요';
+        if (window.console) console.warn('hotnow load failed', err);
+      });
+  }
+
+  load();
+  setInterval(renderUpdated, 30000);
+  setInterval(load, 300000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
