@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T14:31:46+09:00",
+ "updated_at": "2026-12-28T15:31:31+09:00",
  "sources_ok": [
   "google",
   "x",
@@ -17,7 +17,7 @@
   },
   "naver": {
    "label": "네이버 뉴스",
-   "n": 395
+   "n": 394
   },
   "daum": {
    "label": "다음 뉴스",
@@ -26,64 +26,20 @@
  },
  "top": [
   {
-   "kw": "AI",
-   "n": 2,
-   "score": 4.93,
-   "sources": [
-    "naver",
-    "daum"
-   ],
-   "trend": false,
-   "sector": "IT/테크"
-  },
-  {
    "kw": "탄핵",
    "n": 2,
-   "score": 4.69,
+   "score": 4.81,
    "sources": [
     "naver",
     "daum"
    ],
    "trend": false,
    "sector": "정치"
-  },
-  {
-   "kw": "반도체",
-   "n": 2,
-   "score": 4.69,
-   "sources": [
-    "naver",
-    "daum"
-   ],
-   "trend": false,
-   "sector": "IT/테크"
-  },
-  {
-   "kw": "이전",
-   "n": 2,
-   "score": 4.65,
-   "sources": [
-    "naver",
-    "daum"
-   ],
-   "trend": false,
-   "sector": "경제"
   },
   {
    "kw": "대학",
    "n": 2,
-   "score": 4.61,
-   "sources": [
-    "naver",
-    "daum"
-   ],
-   "trend": false,
-   "sector": "사회"
-  },
-  {
-   "kw": "김민석 사퇴 선긋기",
-   "n": 2,
-   "score": 4.48,
+   "score": 4.73,
    "sources": [
     "naver",
     "daum"
@@ -92,20 +48,20 @@
    "sector": "정치"
   },
   {
-   "kw": "임명장 수여",
+   "kw": "AI",
    "n": 2,
-   "score": 4.38,
+   "score": 4.73,
    "sources": [
-    "x",
-    "naver"
+    "naver",
+    "daum"
    ],
-   "trend": true,
-   "sector": "정치"
+   "trend": false,
+   "sector": "IT/테크"
   },
   {
-   "kw": "대통령",
+   "kw": "조희대 탄핵심판",
    "n": 2,
-   "score": 4.29,
+   "score": 4.56,
    "sources": [
     "naver",
     "daum"
@@ -116,7 +72,7 @@
   {
    "kw": "학생",
    "n": 2,
-   "score": 4.29,
+   "score": 4.45,
    "sources": [
     "naver",
     "daum"
@@ -125,15 +81,59 @@
    "sector": "사회"
   },
   {
-   "kw": "독재",
+   "kw": "삼성전자 배당금",
    "n": 2,
-   "score": 4.17,
+   "score": 4.05,
+   "sources": [
+    "naver",
+    "daum"
+   ],
+   "trend": false,
+   "sector": "경제"
+  },
+  {
+   "kw": "트럼프",
+   "n": 2,
+   "score": 3.87,
+   "sources": [
+    "naver",
+    "daum"
+   ],
+   "trend": false,
+   "sector": "세계"
+  },
+  {
+   "kw": "민주당",
+   "n": 2,
+   "score": 3.85,
    "sources": [
     "naver",
     "daum"
    ],
    "trend": false,
    "sector": "정치"
+  },
+  {
+   "kw": "아이",
+   "n": 2,
+   "score": 3.67,
+   "sources": [
+    "naver",
+    "daum"
+   ],
+   "trend": false,
+   "sector": "사회"
+  },
+  {
+   "kw": "대만",
+   "n": 2,
+   "score": 3.51,
+   "sources": [
+    "naver",
+    "daum"
+   ],
+   "trend": false,
+   "sector": "세계"
   }
  ],
  "sectors": [
@@ -145,7 +145,7 @@
     {
      "kw": "탄핵",
      "n": 2,
-     "score": 4.69,
+     "score": 4.81,
      "sources": [
       "naver",
       "daum"
@@ -153,9 +153,9 @@
      "trend": false
     },
     {
-     "kw": "김민석 사퇴 선긋기",
+     "kw": "대학",
      "n": 2,
-     "score": 4.48,
+     "score": 4.73,
      "sources": [
       "naver",
       "daum"
@@ -163,29 +163,9 @@
      "trend": false
     },
     {
-     "kw": "임명장 수여",
+     "kw": "조희대 탄핵심판",
      "n": 2,
-     "score": 4.38,
-     "sources": [
-      "x",
-      "naver"
-     ],
-     "trend": true
-    },
-    {
-     "kw": "대통령",
-     "n": 2,
-     "score": 4.29,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "독재",
-     "n": 2,
-     "score": 4.17,
+     "score": 4.56,
      "sources": [
       "naver",
       "daum"
@@ -195,7 +175,7 @@
     {
      "kw": "민주당",
      "n": 2,
-     "score": 3.61,
+     "score": 3.85,
      "sources": [
       "naver",
       "daum"
@@ -203,9 +183,9 @@
      "trend": false
     },
     {
-     "kw": "내란죄",
+     "kw": "이재명 임명장 수여",
      "n": 2,
-     "score": 2.85,
+     "score": 3.2,
      "sources": [
       "naver",
       "daum"
@@ -213,9 +193,9 @@
      "trend": false
     },
     {
-     "kw": "윤어게인",
+     "kw": "대법원장",
      "n": 2,
-     "score": 2.85,
+     "score": 3.17,
      "sources": [
       "naver",
       "daum"
@@ -223,7 +203,26 @@
      "trend": false
     },
     {
-     "kw": "조희대",
+     "kw": "민주주의",
+     "n": 2,
+     "score": 2.73,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "대통령",
+     "n": 1,
+     "score": 3.24,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "김민석",
      "n": 1,
      "score": 3.24,
      "sources": [
@@ -248,9 +247,9 @@
    "emoji": "📈",
    "items": [
     {
-     "kw": "이전",
+     "kw": "삼성전자 배당금",
      "n": 2,
-     "score": 4.65,
+     "score": 4.05,
      "sources": [
       "naver",
       "daum"
@@ -258,9 +257,9 @@
      "trend": false
     },
     {
-     "kw": "기업",
+     "kw": "예보",
      "n": 2,
-     "score": 3.63,
+     "score": 3.07,
      "sources": [
       "naver",
       "daum"
@@ -268,19 +267,9 @@
      "trend": false
     },
     {
-     "kw": "아파트",
+     "kw": "국민연금 외환스와프 연장",
      "n": 2,
-     "score": 3.21,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "금리",
-     "n": 2,
-     "score": 2.53,
+     "score": 3.01,
      "sources": [
       "naver",
       "daum"
@@ -290,16 +279,34 @@
     {
      "kw": "한은",
      "n": 1,
-     "score": 2.88,
+     "score": 3.24,
      "sources": [
       "naver"
      ],
      "trend": false
     },
     {
-     "kw": "삼성전자",
+     "kw": "아파트",
      "n": 1,
-     "score": 2.76,
+     "score": 2.52,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "총수",
+     "n": 1,
+     "score": 2.52,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "기업",
+     "n": 1,
+     "score": 2.4,
      "sources": [
       "naver"
      ],
@@ -315,7 +322,7 @@
      "trend": false
     },
     {
-     "kw": "주택",
+     "kw": "재계",
      "n": 1,
      "score": 2.34,
      "sources": [
@@ -324,18 +331,9 @@
      "trend": false
     },
     {
-     "kw": "배당",
+     "kw": "재계 총수",
      "n": 1,
-     "score": 2.16,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "재계",
-     "n": 1,
-     "score": 2.16,
+     "score": 2.34,
      "sources": [
       "naver"
      ],
@@ -349,19 +347,9 @@
    "emoji": "🏘️",
    "items": [
     {
-     "kw": "대학",
-     "n": 2,
-     "score": 4.61,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
      "kw": "학생",
      "n": 2,
-     "score": 4.29,
+     "score": 4.45,
      "sources": [
       "naver",
       "daum"
@@ -369,9 +357,9 @@
      "trend": false
     },
     {
-     "kw": "대학가 학생총회",
+     "kw": "아이",
      "n": 2,
-     "score": 3.38,
+     "score": 3.67,
      "sources": [
       "naver",
       "daum"
@@ -381,17 +369,7 @@
     {
      "kw": "교수",
      "n": 2,
-     "score": 3.05,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "공유 소아암 치료비 기부",
-     "n": 2,
-     "score": 2.78,
+     "score": 3.35,
      "sources": [
       "naver",
       "daum"
@@ -401,7 +379,7 @@
     {
      "kw": "장애인",
      "n": 2,
-     "score": 2.73,
+     "score": 3.03,
      "sources": [
       "naver",
       "daum"
@@ -409,12 +387,20 @@
      "trend": false
     },
     {
-     "kw": "구호",
-     "n": 2,
-     "score": 2.37,
+     "kw": "마약",
+     "n": 1,
+     "score": 3.24,
      "sources": [
-      "naver",
-      "daum"
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "래퍼",
+     "n": 1,
+     "score": 3.24,
+     "sources": [
+      "naver"
      ],
      "trend": false
     },
@@ -428,9 +414,9 @@
      "trend": false
     },
     {
-     "kw": "마약",
+     "kw": "검거",
      "n": 1,
-     "score": 3.06,
+     "score": 3.24,
      "sources": [
       "naver"
      ],
@@ -444,6 +430,15 @@
       "naver"
      ],
      "trend": false
+    },
+    {
+     "kw": "래퍼 BJ",
+     "n": 1,
+     "score": 2.88,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
     }
    ]
   },
@@ -453,9 +448,9 @@
    "emoji": "🎬",
    "items": [
     {
-     "kw": "고현준 SBS 하차 통보",
+     "kw": "악뮤 어린이병원 공연",
      "n": 2,
-     "score": 3.38,
+     "score": 3.22,
      "sources": [
       "naver",
       "daum"
@@ -463,7 +458,7 @@
      "trend": false
     },
     {
-     "kw": "김용빈 대구 공연",
+     "kw": "이원석 가수",
      "n": 2,
      "score": 3.02,
      "sources": [
@@ -473,18 +468,54 @@
      "trend": false
     },
     {
-     "kw": "KBS",
+     "kw": "화사",
      "n": 1,
-     "score": 2.34,
+     "score": 2.4,
      "sources": [
       "naver"
      ],
      "trend": false
     },
     {
-     "kw": "화사",
+     "kw": "KBS",
      "n": 1,
-     "score": 2.22,
+     "score": 2.16,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "사과",
+     "n": 1,
+     "score": 2.16,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "수상",
+     "n": 1,
+     "score": 2.16,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "수상 소감",
+     "n": 1,
+     "score": 2.16,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "유명 래퍼",
+     "n": 1,
+     "score": 2.16,
      "sources": [
       "naver"
      ],
@@ -500,45 +531,9 @@
      "trend": false
     },
     {
-     "kw": "수상",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "수상 소감",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
      "kw": "전현무 수상",
      "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "전현무 수상 소감",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "데이트",
-     "n": 1,
-     "score": 1.8,
+     "score": 2.16,
      "sources": [
       "naver"
      ],
@@ -552,14 +547,23 @@
    "emoji": "⚽",
    "items": [
     {
-     "kw": "응원",
+     "kw": "권영선 37세 별세",
      "n": 2,
-     "score": 2.61,
+     "score": 2.95,
      "sources": [
       "naver",
       "daum"
      ],
      "trend": false
+    },
+    {
+     "kw": "리그 오브 레전드",
+     "n": 1,
+     "score": 1.8,
+     "sources": [
+      "google"
+     ],
+     "trend": true
     },
     {
      "kw": "스키장",
@@ -571,52 +575,34 @@
      "trend": false
     },
     {
-     "kw": "스테픈 커리",
+     "kw": "응원",
      "n": 1,
-     "score": 1.62,
+     "score": 1.56,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "골든스테이트 워리어스 대 미네소타 팀버울브스",
+     "n": 1,
+     "score": 1.56,
      "sources": [
       "google"
      ],
      "trend": true
     },
     {
-     "kw": "공격",
+     "kw": "러시아 피겨",
      "n": 1,
-     "score": 1.56,
+     "score": 1.5,
      "sources": [
       "naver"
      ],
      "trend": false
     },
     {
-     "kw": "역전패",
-     "n": 1,
-     "score": 1.56,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "리그",
-     "n": 1,
-     "score": 1.44,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "야구",
-     "n": 1,
-     "score": 1.44,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "타격",
+     "kw": "올림픽",
      "n": 1,
      "score": 1.32,
      "sources": [
@@ -634,47 +620,36 @@
     {
      "kw": "AI",
      "n": 2,
-     "score": 4.93,
+     "score": 4.73,
      "sources": [
       "naver",
       "daum"
      ],
      "trend": false
+    },
+    {
+     "kw": "수원 KT",
+     "n": 2,
+     "score": 3.01,
+     "sources": [
+      "x",
+      "naver"
+     ],
+     "trend": true
     },
     {
      "kw": "반도체",
-     "n": 2,
-     "score": 4.69,
+     "n": 1,
+     "score": 2.76,
      "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "로봇",
-     "n": 2,
-     "score": 2.89,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "올트먼",
-     "n": 2,
-     "score": 2.73,
-     "sources": [
-      "naver",
-      "daum"
+      "naver"
      ],
      "trend": false
     },
     {
      "kw": "HBM",
      "n": 1,
-     "score": 2.34,
+     "score": 2.52,
      "sources": [
       "naver"
      ],
@@ -683,7 +658,7 @@
     {
      "kw": "SK 하이닉스",
      "n": 1,
-     "score": 1.98,
+     "score": 1.92,
      "sources": [
       "naver"
      ],
@@ -692,25 +667,7 @@
     {
      "kw": "반도체 호황",
      "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "체르노빌",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "반도체 수출",
-     "n": 1,
-     "score": 1.92,
+     "score": 1.86,
      "sources": [
       "naver"
      ],
@@ -720,6 +677,33 @@
      "kw": "보안",
      "n": 1,
      "score": 1.86,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "토스",
+     "n": 1,
+     "score": 1.86,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "해킹",
+     "n": 1,
+     "score": 1.8,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "인플루언서",
+     "n": 1,
+     "score": 1.8,
      "sources": [
       "naver"
      ],
@@ -735,7 +719,7 @@
     {
      "kw": "편의점",
      "n": 2,
-     "score": 3.17,
+     "score": 2.89,
      "sources": [
       "naver",
       "daum"
@@ -743,12 +727,20 @@
      "trend": false
     },
     {
-     "kw": "가구",
-     "n": 2,
-     "score": 2.61,
+     "kw": "신상",
+     "n": 1,
+     "score": 2.16,
      "sources": [
-      "naver",
-      "daum"
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "신상 털이",
+     "n": 1,
+     "score": 2.16,
+     "sources": [
+      "naver"
      ],
      "trend": false
     },
@@ -771,16 +763,7 @@
      "trend": false
     },
     {
-     "kw": "신상",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "신상 털이",
+     "kw": "선물",
      "n": 1,
      "score": 1.98,
      "sources": [
@@ -798,16 +781,7 @@
      "trend": false
     },
     {
-     "kw": "크리스마스",
-     "n": 1,
-     "score": 1.86,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "가방",
+     "kw": "비타민",
      "n": 1,
      "score": 1.8,
      "sources": [
@@ -816,7 +790,16 @@
      "trend": false
     },
     {
-     "kw": "비타민",
+     "kw": "상품",
+     "n": 1,
+     "score": 1.8,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "포인트",
      "n": 1,
      "score": 1.8,
      "sources": [
@@ -834,7 +817,7 @@
     {
      "kw": "떡볶이",
      "n": 2,
-     "score": 2.73,
+     "score": 2.85,
      "sources": [
       "naver",
       "daum"
@@ -842,18 +825,18 @@
      "trend": false
     },
     {
-     "kw": "음식",
+     "kw": "식당",
      "n": 1,
-     "score": 1.98,
+     "score": 2.16,
      "sources": [
       "naver"
      ],
      "trend": false
     },
     {
-     "kw": "국밥",
+     "kw": "음식",
      "n": 1,
-     "score": 1.92,
+     "score": 1.98,
      "sources": [
       "naver"
      ],
@@ -878,7 +861,7 @@
      "trend": false
     },
     {
-     "kw": "케이크",
+     "kw": "치킨",
      "n": 1,
      "score": 1.8,
      "sources": [
@@ -896,9 +879,18 @@
      "trend": false
     },
     {
-     "kw": "치킨",
+     "kw": "케이크",
      "n": 1,
      "score": 1.68,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "국밥",
+     "n": 1,
+     "score": 1.56,
      "sources": [
       "naver"
      ],
@@ -912,15 +904,6 @@
       "naver"
      ],
      "trend": false
-    },
-    {
-     "kw": "식당",
-     "n": 1,
-     "score": 1.44,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
     }
    ]
   },
@@ -930,18 +913,9 @@
    "emoji": "✈️",
    "items": [
     {
-     "kw": "일본",
-     "n": 1,
-     "score": 2.7,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
      "kw": "숙박",
      "n": 1,
-     "score": 2.16,
+     "score": 1.98,
      "sources": [
       "naver"
      ],
@@ -950,16 +924,7 @@
     {
      "kw": "해외",
      "n": 1,
-     "score": 2.16,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "숙박 예약",
-     "n": 1,
-     "score": 1.98,
+     "score": 1.92,
      "sources": [
       "naver"
      ],
@@ -968,7 +933,7 @@
     {
      "kw": "좌석",
      "n": 1,
-     "score": 1.98,
+     "score": 1.86,
      "sources": [
       "naver"
      ],
@@ -976,24 +941,6 @@
     },
     {
      "kw": "지연",
-     "n": 1,
-     "score": 1.98,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "호텔",
-     "n": 1,
-     "score": 1.8,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "홋카이도",
      "n": 1,
      "score": 1.8,
      "sources": [
@@ -1011,9 +958,45 @@
      "trend": false
     },
     {
-     "kw": "여권",
+     "kw": "호텔",
      "n": 1,
      "score": 1.68,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "홋카이도",
+     "n": 1,
+     "score": 1.68,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "서해안",
+     "n": 1,
+     "score": 1.56,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "일본서",
+     "n": 1,
+     "score": 1.56,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "포항",
+     "n": 1,
+     "score": 1.56,
      "sources": [
       "naver"
      ],
@@ -1029,17 +1012,7 @@
     {
      "kw": "트럼프",
      "n": 2,
-     "score": 3.97,
-     "sources": [
-      "naver",
-      "daum"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "중국",
-     "n": 2,
-     "score": 3.37,
+     "score": 3.87,
      "sources": [
       "naver",
       "daum"
@@ -1048,17 +1021,55 @@
     },
     {
      "kw": "대만",
+     "n": 2,
+     "score": 3.51,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "공격",
+     "n": 2,
+     "score": 3.03,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "일본",
      "n": 1,
-     "score": 2.34,
+     "score": 2.16,
      "sources": [
       "naver"
      ],
      "trend": false
     },
     {
-     "kw": "외신",
+     "kw": "중국",
      "n": 1,
-     "score": 1.98,
+     "score": 2.16,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "일본인",
+     "n": 1,
+     "score": 2.04,
+     "sources": [
+      "naver"
+     ],
+     "trend": false
+    },
+    {
+     "kw": "베트남",
+     "n": 1,
+     "score": 1.8,
      "sources": [
       "naver"
      ],
@@ -1083,36 +1094,9 @@
      "trend": false
     },
     {
-     "kw": "쿠바",
-     "n": 1,
-     "score": 1.74,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "대사관",
-     "n": 1,
-     "score": 1.68,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
      "kw": "미군",
      "n": 1,
-     "score": 1.68,
-     "sources": [
-      "naver"
-     ],
-     "trend": false
-    },
-    {
-     "kw": "선진국",
-     "n": 1,
-     "score": 1.68,
+     "score": 1.8,
      "sources": [
       "naver"
      ],
