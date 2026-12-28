@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Hotnow collector.
+"""NOWHOT collector — plug-in source adapters.
 
-Collects real-time hot keywords from four public ranking sources
-(Google Trends KR, X trends via trends24.in, Naver News popular day,
-Daum News + Daum real-time trend), extracts Korean noun-phrase keywords
-from news headlines, classifies them into 10 sectors with a lexicon, and
-scores keywords by how many sources they appear in ("N곳 동시").
+Sources are adapters in the ADAPTERS table below. Each adapter returns keyword
+candidates (or reference data) and is described by SOURCE_META (data type,
+origin, access method).
+
+Always on (public pages, no key):
+  google  Google Trends KR RSS          — 검색 관심도(급상승 검색어)
+  x       trends24.in Korea (X trends)  — 실시간 트렌드
+  naver   Naver News popular day        — 뉴스 언급(헤드라인)
+  daum    Daum News + realtime trend    — 실시간 검색어 + 뉴스 언급
+
+Enabled only when the key is present (read from the environment — the vault
+provides named secrets as environment variables; values are never written here):
+  youtube    YOUTUBE_DATA_API_KEY                  YouTube Data API v3 mostPopular KR
+  ncp_news   NCP_CLIENT_ID + NCP_CLIENT_SECRET     NAVER API HUB news search
+  data_go_kr DATA_GO_KR_KEY                        Korea Tourism Organization TourAPI (reference only)
+
+With no keys set the output is the same as the original four-source collector
+(same schema plus additive metadata fields: sources[*].data_type/origin/access/
+collected_at, item.ranks/data_types, schema_version).
 
 Writes data/hotnow.json (and a per-hour snapshot under data/history/).
 If collection fails (no source usable / no keywords produced) the existing
@@ -54,13 +68,72 @@ SECTOR_DEFS = [
     ("world", "세계", "🌍"),
 ]
 
+# ---------------------------------------------------------------------------
+# Source metadata (데이터 원칙: 소스별 데이터 유형·원천·접근 방식)
+#   provides: rank(원천 순위) | headline(제목에서 명사구 추출) | rank+headline | reference(점수 미반영)
+#   access  : public_page(공개 페이지) | official_api(공식 API)
+# ---------------------------------------------------------------------------
 SOURCE_META = {
-    "google": {"label": "구글 트렌드", "weight": 1.2},
-    "x": {"label": "X 한국", "weight": 1.0},
-    "naver": {"label": "네이버 뉴스", "weight": 1.2},
-    "daum": {"label": "다음 뉴스", "weight": 0.8},
+    "google": {
+        "label": "구글 트렌드", "weight": 1.2, "provides": "rank",
+        "data_type": "검색 관심도(급상승 검색어)",
+        "origin": "Google Trends KR · https://trends.google.com/trending/rss?geo=KR",
+        "access": "public_page",
+    },
+    "x": {
+        "label": "X 한국", "weight": 1.0, "provides": "rank",
+        "data_type": "실시간 트렌드",
+        "origin": "trends24.in/korea (X 트렌드 미러) · https://trends24.in/korea/",
+        "access": "public_page",
+    },
+    "naver": {
+        "label": "네이버 뉴스", "weight": 1.2, "provides": "headline",
+        "data_type": "뉴스 언급(많이 본 뉴스 헤드라인)",
+        "origin": "네이버 뉴스 많이 본 뉴스 · https://news.naver.com/main/ranking/popularDay.naver",
+        "access": "public_page",
+    },
+    "daum": {
+        "label": "다음 뉴스", "weight": 0.8, "provides": "rank+headline",
+        "data_type": "실시간 검색어 + 뉴스 언급",
+        "origin": "Daum 뉴스 · https://news.daum.net/",
+        "access": "public_page",
+    },
+    "youtube": {
+        "label": "유튜브 인기", "weight": 0.9, "provides": "headline",
+        "data_type": "인기 콘텐츠(인기 동영상 제목)",
+        "origin": "YouTube Data API v3 videos.list chart=mostPopular regionCode=KR",
+        "access": "official_api",
+    },
+    "ncp_news": {
+        "label": "네이버 뉴스 검색", "weight": 1.0, "provides": "headline",
+        "data_type": "뉴스 언급(뉴스 검색 결과)",
+        "origin": "NAVER API HUB GET /search/v1/news · https://naverapihub.apigw.ntruss.com",
+        "access": "official_api",
+    },
+    "data_go_kr": {
+        "label": "한국관광공사", "weight": 0.0, "provides": "reference",
+        "data_type": "관광 정보(실시간 인기순위 아님)",
+        "origin": "공공데이터포털 한국관광공사 국문 관광정보 서비스_GW · searchKeyword2",
+        "access": "official_api",
+    },
 }
-SOURCE_ORDER = ["google", "x", "naver", "daum"]
+SOURCE_ORDER = ["google", "x", "naver", "daum", "youtube", "ncp_news", "data_go_kr"]
+
+# 키가 있을 때만 켜지는 어댑터가 읽는 환경변수 이름 (값은 환경/볼트에만 있고 코드·데이터에 남기지 않는다)
+ENV_YOUTUBE = "YOUTUBE_DATA_API_KEY"
+ENV_NCP_ID = "NCP_CLIENT_ID"
+ENV_NCP_SECRET = "NCP_CLIENT_SECRET"
+ENV_DATA_GO_KR = "DATA_GO_KR_KEY"
+
+# 뭉뚱그린 일반명사(학생·대학·기업 …)는 진짜 이슈를 가리지 못하므로 점수만 낮춘다.
+# 분야 사전·동시 등장 수(n)·원천 순위는 건드리지 않는다. 끄려면 --no-generic-penalty 또는 HOTNOW_GENERIC_PENALTY=0.
+GENERIC_NOUNS = {
+    "학생", "대학", "대학가", "기업", "교수", "회사", "정부", "경찰", "검찰", "병원",
+    "학교", "시장", "상품", "제품", "브랜드", "가격", "산업", "업계", "전문가", "시민",
+    "문화", "스포츠", "연예", "여행", "음식", "쇼핑",
+}
+GENERIC_MULT = 0.6
+GENERIC_PENALTY = os.environ.get("HOTNOW_GENERIC_PENALTY", "1").strip().lower() not in ("0", "false", "off", "no")
 
 MAX_PER_SECTOR = 10
 TOP_N = 10
@@ -793,6 +866,124 @@ def fetch_daum():
 
 
 # ---------------------------------------------------------------------------
+# Official API fetchers — 키가 있을 때만 호출된다 (키 값은 로그·예외 메시지·URL에 남기지 않는다)
+# ---------------------------------------------------------------------------
+
+
+def http_get_json(url: str, headers: dict | None = None, timeout: int = 25):
+    h = {"User-Agent": UA, "Accept": "application/json"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+YOUTUBE_MOSTPOPULAR_URL = "https://www.googleapis.com/youtube/v3/videos"
+
+
+def fetch_youtube(api_key: str, region: str = "KR", max_results: int = 50, timeout: int = 25):
+    """YouTube Data API v3 `videos.list` `chart=mostPopular&regionCode=KR` 인기 동영상 제목.
+
+    키는 쿼리스트링이 아니라 X-Goog-Api-Key 헤더로 보낸다(URL·로그에 남지 않게).
+    데이터 유형: 인기 콘텐츠(인기 동영상 제목).
+    """
+    qs = urllib.parse.urlencode({
+        "part": "snippet,statistics",
+        "chart": "mostPopular",
+        "regionCode": region,
+        "maxResults": max_results,
+    })
+    req = urllib.request.Request(
+        YOUTUBE_MOSTPOPULAR_URL + "?" + qs,
+        headers={"User-Agent": UA, "Accept": "application/json", "X-Goog-Api-Key": api_key},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    out = []
+    for i, it in enumerate(payload.get("items") or []):
+        sn = it.get("snippet") or {}
+        title = clean_kw(sn.get("title") or "")
+        if not title:
+            continue
+        out.append({"title": title, "rank": i + 1, "video_id": it.get("id")})
+    if not out:
+        raise ValueError("youtube mostPopular: no items")
+    return out
+
+
+# NAVER API HUB — 공식 문서 api.ncloud-docs.com/docs/naver-api-hub-search-news
+NCP_API_HUB_BASE = "https://naverapihub.apigw.ntruss.com"
+NCP_NEWS_PATH = "/search/v1/news"
+
+
+def fetch_ncp_news(client_id: str, client_secret: str, queries: list, display: int = 100, timeout: int = 25):
+    """NAVER API HUB 뉴스 검색(GET /search/v1/news) — 질의별 최신 기사 제목.
+
+    질의는 씨드(다른 소스의 트렌드 키워드)로 넣는다. 뉴스 검색 API는 검색어가 필수이고
+    '인기 뉴스 목록'을 주는 API가 아니므로, 지금 뜨는 키워드의 최신 언급 기사를 받아
+    제목에서 명사구를 추출한다(데이터 유형: 뉴스 언급).
+    """
+    headers = {
+        "X-NCP-APIGW-API-KEY-ID": client_id,
+        "X-NCP-APIGW-API-KEY": client_secret,
+        "Accept": "application/json",
+    }
+    headlines = []
+    errors = []
+    for q in queries:
+        qs = urllib.parse.urlencode({
+            "query": q, "display": display, "start": 1, "sort": "date", "format": "json",
+        })
+        try:
+            payload = http_get_json(NCP_API_HUB_BASE + NCP_NEWS_PATH + "?" + qs, headers=headers, timeout=timeout)
+        except Exception as e:  # 한 질의가 실패해도 나머지로 계속
+            errors.append(f"{q}: {e}")
+            continue
+        for i, it in enumerate(payload.get("items") or []):
+            raw = re.sub(r"<[^>]+>", " ", html.unescape(it.get("title") or ""))
+            title = clean_kw(strip_headline_noise(raw))
+            if len(title) < 6:
+                continue
+            headlines.append({"title": title, "rank": i + 1})
+    if not headlines:
+        raise ValueError("ncp news: no headlines (" + "; ".join(errors)[:200] + ")")
+    return headlines
+
+
+# 공공데이터포털 한국관광공사_국문 관광정보 서비스_GW — 키워드 검색 조회
+# https://www.data.go.kr/data/15101578/openapi.do  (apis.data.go.kr/B551011/KorService2/...)
+DATA_GO_KR_TOUR_SEARCH_URL = "https://apis.data.go.kr/B551011/KorService2/searchKeyword2"
+
+
+def _data_go_kr_service_key(key: str) -> str:
+    """포털에서 발급한 일반 인증키는 이미 URL 인코딩된 문자열인 경우가 많아 이중 인코딩을 피한다."""
+    return key if "%" in key else urllib.parse.quote(key, safe="")
+
+
+def fetch_data_go_kr(service_key: str, keyword: str, num_rows: int = 10, timeout: int = 25):
+    """TourAPI searchKeyword2 — 관광 정보 키워드 검색(실시간 인기순위 아님).
+
+    returns (totalCount, [title, ...]) — 관광지·행사·숙박·음식점 등 관광 정보 항목 수.
+    """
+    qs = urllib.parse.urlencode({
+        "numOfRows": num_rows, "pageNo": 1, "MobileOS": "ETC", "MobileApp": "NOWHOT",
+        "_type": "json", "keyword": keyword,
+    })
+    url = DATA_GO_KR_TOUR_SEARCH_URL + "?serviceKey=" + _data_go_kr_service_key(service_key) + "&" + qs
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    body = ((payload or {}).get("response") or {}).get("body") or {}
+    items = (body.get("items") or {}).get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    titles = [clean_kw(it.get("title") or "") for it in items if it.get("title")]
+    total = int(body.get("totalCount") or 0)
+    return total, titles[:5]
+
+
+# ---------------------------------------------------------------------------
 # Korean noun phrase extraction
 # ---------------------------------------------------------------------------
 
@@ -1172,6 +1363,16 @@ def classify(cluster: Cluster, allow_context_only: bool = True) -> str:
     return best_sid
 
 
+def _generic_mult(kw: str) -> float:
+    """낱말 하나짜리 뭉뚱그린 일반명사면 점수 배율을 낮춘다(끄면 1.0)."""
+    if not GENERIC_PENALTY:
+        return 1.0
+    toks = kw_tokens(kw)
+    if len(toks) == 1 and toks[0] in GENERIC_NOUNS:
+        return GENERIC_MULT
+    return 1.0
+
+
 def finalize(clusters):
     items = []
     for cl in clusters:
@@ -1207,6 +1408,8 @@ def finalize(clusters):
         sources = [s for s in SOURCE_ORDER if s in per_src]
         n = len(sources)
         score = sum(rec["score"] for rec in per_src.values())
+        # 뭉뚱그린 일반명사는 점수만 낮춘다(분야 사전·n·원천 순위는 그대로)
+        score = score * _generic_mult(kw)
         # small bonus for appearing in many sources (already sorted by n first)
         score = round(score + 0.25 * (n - 1), 2)
         freq = sum(rec["freq"] for rec in per_src.values())
@@ -1214,9 +1417,16 @@ def finalize(clusters):
         allow_ctx = (n >= 2) or bool(trend_cands)
         sector = classify(cl, allow_context_only=allow_ctx)
         trend = ("google" in per_src) or ("x" in per_src)
+        data_types = []
+        for s in sources:
+            dt = SOURCE_META[s]["data_type"]
+            if dt not in data_types:
+                data_types.append(dt)
         items.append({
             "kw": kw, "n": n, "score": score, "sources": sources,
             "trend": trend, "sector": sector, "freq": freq, "best_rank": best_rank,
+            "ranks": {s: per_src[s]["best_rank"] for s in sources},
+            "data_types": data_types,
         })
     return items
 
@@ -1252,6 +1462,107 @@ def dedupe_overlapping(items, limit):
 
 
 # ---------------------------------------------------------------------------
+# Source adapters — 소스 하나 = 메타데이터 한 항목 + 함수 하나
+# ---------------------------------------------------------------------------
+# 각 어댑터 함수는 dict를 돌려준다:
+#   {"cands": [Candidate, ...], "n": 원천 항목 수}   (kind="ranking")
+#   {"reference": {...}, "n": 원천 항목 수}          (kind="reference": 점수에 반영하지 않고 참고 데이터로만 기록)
+# 키가 필요한 어댑터는 환경변수가 없으면 AdapterDisabled를 올린다(실패 경고 없이 조용히 비활성).
+
+class AdapterDisabled(Exception):
+    """키가 없어 이번 실행에서 이 어댑터를 켜지 않는다."""
+
+
+def adapter_env_ready(required):
+    return all(os.environ.get(name) for name in required)
+
+
+def _seed_keywords(cands, limit=5):
+    """뉴스 검색·관광 정보 어댑터에 넣을 씨드 — 지금까지 모은 트렌드 키워드 상위."""
+    seen, out = set(), []
+    for c in sorted([c for c in cands if c.kind == "trend"], key=lambda c: -c.src_score()):
+        if c.key in seen:
+            continue
+        seen.add(c.key)
+        out.append(c.kw)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def adapter_google(ctx):
+    items, n = fetch_google()
+    return {"cands": build_trend_candidates("google", items), "n": n}
+
+
+def adapter_x(ctx):
+    items, n = fetch_x()
+    return {"cands": build_trend_candidates("x", items), "n": n}
+
+
+def adapter_naver(ctx):
+    items, n = fetch_naver()
+    return {"cands": build_news_candidates("naver", items), "n": n}
+
+
+def adapter_daum(ctx):
+    data, n = fetch_daum()
+    cands = build_trend_candidates("daum", data["trends"])
+    cands.extend(build_news_candidates("daum", data["headlines"]))
+    return {"cands": cands, "n": n}
+
+
+def adapter_youtube(ctx):
+    key = os.environ.get(ENV_YOUTUBE)
+    if not key:
+        raise AdapterDisabled(ENV_YOUTUBE)
+    videos = fetch_youtube(key)
+    headlines = [{"title": v["title"], "rank": v["rank"]} for v in videos]
+    return {"cands": build_news_candidates("youtube", headlines), "n": len(videos)}
+
+
+def adapter_ncp_news(ctx):
+    client_id = os.environ.get(ENV_NCP_ID)
+    client_secret = os.environ.get(ENV_NCP_SECRET)
+    if not client_id or not client_secret:
+        raise AdapterDisabled(f"{ENV_NCP_ID}/{ENV_NCP_SECRET}")
+    seeds = ctx.get("seeds") or []
+    if not seeds:
+        raise AdapterDisabled("no seed keywords")
+    headlines = fetch_ncp_news(client_id, client_secret, seeds)
+    return {"cands": build_news_candidates("ncp_news", headlines), "n": len(headlines)}
+
+
+def adapter_data_go_kr(ctx):
+    key = os.environ.get(ENV_DATA_GO_KR)
+    if not key:
+        raise AdapterDisabled(ENV_DATA_GO_KR)
+    seeds = (ctx.get("seeds") or [])[:3]
+    if not seeds:
+        raise AdapterDisabled("no seed keywords")
+    rows = []
+    for kw in seeds:
+        total, samples = fetch_data_go_kr(key, kw)
+        if total:
+            rows.append({"kw": kw, "total": total, "samples": samples[:3]})
+    if not rows:
+        raise ValueError("data.go.kr: no tourism matches for seeds")
+    return {"reference": {"items": rows, "data_type": SOURCE_META["data_go_kr"]["data_type"]}, "n": len(rows)}
+
+
+# 어댑터 표 — 앞의 4개 공개 페이지 소스는 키 없이 항상 켜지고, 뒤의 3개는 키가 있을 때만 켜진다.
+ADAPTERS = [
+    {"id": "google", "env": (), "kind": "ranking", "needs_seeds": False, "run": adapter_google},
+    {"id": "x", "env": (), "kind": "ranking", "needs_seeds": False, "run": adapter_x},
+    {"id": "naver", "env": (), "kind": "ranking", "needs_seeds": False, "run": adapter_naver},
+    {"id": "daum", "env": (), "kind": "ranking", "needs_seeds": False, "run": adapter_daum},
+    {"id": "youtube", "env": (ENV_YOUTUBE,), "kind": "ranking", "needs_seeds": False, "run": adapter_youtube},
+    {"id": "ncp_news", "env": (ENV_NCP_ID, ENV_NCP_SECRET), "kind": "ranking", "needs_seeds": True, "run": adapter_ncp_news},
+    {"id": "data_go_kr", "env": (ENV_DATA_GO_KR,), "kind": "reference", "needs_seeds": True, "run": adapter_data_go_kr},
+]
+
+
+# ---------------------------------------------------------------------------
 # Main collection
 # ---------------------------------------------------------------------------
 
@@ -1261,43 +1572,39 @@ def collect():
     sources_ok = []
     sources_info = {}
     all_cands = []
+    reference = {}
+    ctx = {"seeds": []}
 
-    # --- Google
-    try:
-        g_items, g_n = fetch_google()
-        sources_ok.append("google")
-        sources_info["google"] = {"label": SOURCE_META["google"]["label"], "n": g_n}
-        all_cands.extend(build_trend_candidates("google", g_items))
-    except Exception as e:
-        warnings.append(f"google failed: {e}")
-
-    # --- X (trends24)
-    try:
-        x_items, x_n = fetch_x()
-        sources_ok.append("x")
-        sources_info["x"] = {"label": SOURCE_META["x"]["label"], "n": x_n}
-        all_cands.extend(build_trend_candidates("x", x_items))
-    except Exception as e:
-        warnings.append(f"x failed: {e}")
-
-    # --- Naver
-    try:
-        n_items, n_n = fetch_naver()
-        sources_ok.append("naver")
-        sources_info["naver"] = {"label": SOURCE_META["naver"]["label"], "n": n_n}
-        all_cands.extend(build_news_candidates("naver", n_items))
-    except Exception as e:
-        warnings.append(f"naver failed: {e}")
-
-    # --- Daum
-    try:
-        d_data, d_n = fetch_daum()
-        sources_ok.append("daum")
-        sources_info["daum"] = {"label": SOURCE_META["daum"]["label"], "n": d_n}
-        all_cands.extend(build_trend_candidates("daum", d_data["trends"]))
-        all_cands.extend(build_news_candidates("daum", d_data["headlines"]))
-    except Exception as e:
-        warnings.append(f"daum failed: {e}")
+    for ad in ADAPTERS:
+        sid = ad["id"]
+        if ad["needs_seeds"]:
+            ctx["seeds"] = _seed_keywords(all_cands)
+        if not adapter_env_ready(ad["env"]):
+            continue  # 키 없음 → 조용히 비활성 (기존 4개 소스만으로 지금과 똑같이 동작)
+        meta = SOURCE_META[sid]
+        try:
+            res = ad["run"](ctx)
+        except AdapterDisabled:
+            continue
+        except Exception as e:
+            warnings.append(f"{sid} failed: {e}")
+            continue
+        info = {
+            "label": meta["label"],
+            "n": res.get("n", 0),
+            "data_type": meta["data_type"],
+            "origin": meta["origin"],
+            "access": meta["access"],
+            "role": ad["kind"],
+            "provides": meta["provides"],
+            "collected_at": datetime.now(KST).replace(microsecond=0).isoformat(),
+        }
+        sources_info[sid] = info
+        if ad["kind"] == "reference":
+            reference[sid] = res.get("reference") or {}
+        else:
+            sources_ok.append(sid)
+            all_cands.extend(res.get("cands") or [])
 
     for w in warnings:
         print(f"[warn] {w}", file=sys.stderr)
@@ -1319,7 +1626,8 @@ def collect():
         sectors_out.append({
             "id": sid, "name": name, "emoji": emoji,
             "items": [{"kw": it["kw"], "n": it["n"], "score": it["score"],
-                       "sources": it["sources"], "trend": it["trend"]} for it in sec_items],
+                       "sources": it["sources"], "trend": it["trend"],
+                       "ranks": it["ranks"], "data_types": it["data_types"]} for it in sec_items],
         })
 
     classified = [it for it in items if it["sector"] != "기타"]
@@ -1329,21 +1637,26 @@ def collect():
     top_out = [{
         "kw": it["kw"], "n": it["n"], "score": it["score"], "sources": it["sources"],
         "trend": it["trend"], "sector": next(nm for sid, nm, _ in SECTOR_DEFS if sid == it["sector"]),
+        "ranks": it["ranks"], "data_types": it["data_types"],
     } for it in top_items]
 
     now = datetime.now(KST).replace(microsecond=0)
     payload = {
         "updated_at": now.isoformat(),
+        "schema_version": 2,
         "sources_ok": [s for s in SOURCE_ORDER if s in sources_ok],
         "sources": {s: sources_info[s] for s in SOURCE_ORDER if s in sources_info},
         "top": top_out,
         "sectors": sectors_out,
     }
+    if reference:
+        payload["reference"] = reference
     stats = {
         "total_items": len(classified),
         "other_items": sum(1 for it in items if it["sector"] == "기타"),
         "sector_counts": sector_counts,
         "warnings": warnings,
+        "sources_all": [s for s in SOURCE_ORDER if s in sources_info],
     }
     return payload, stats
 
@@ -1365,11 +1678,16 @@ def atomic_write(path: Path, text: str):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Collect Hotnow hot keywords")
+    global GENERIC_PENALTY
+    ap = argparse.ArgumentParser(description="Collect NOWHOT hot keywords")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="output JSON path")
     ap.add_argument("--no-history", action="store_true", help="skip data/history snapshot")
     ap.add_argument("--summary", action="store_true", help="print a short summary to stdout")
+    ap.add_argument("--no-generic-penalty", action="store_true",
+                    help="학생·대학·기업 같은 뭉뚱그린 일반명사 점수 낮추기(0.6배) 끄기")
     args = ap.parse_args(argv)
+    if args.no_generic_penalty:
+        GENERIC_PENALTY = False
 
     out_path = Path(args.out)
     try:
@@ -1392,6 +1710,9 @@ def main(argv=None):
     if args.summary:
         print(f"updated_at: {payload['updated_at']}")
         print(f"sources_ok: {payload['sources_ok']}")
+        print(f"sources: {list(payload['sources'].keys())}")
+        if payload.get("reference"):
+            print(f"reference: {list(payload['reference'].keys())}")
         print(f"sector_counts: {stats['sector_counts']} (기타 {stats['other_items']}개 제외)")
         print("TOP 10:")
         for i, it in enumerate(payload["top"], 1):

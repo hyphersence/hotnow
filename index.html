@@ -161,7 +161,7 @@ a{color:inherit; text-decoration:none}
       </div>
       <ol class="list" id="list"></ol>
       <button type="button" class="more" id="more" hidden>더 보기</button>
-      <p class="foot">각 소스의 공개 순위를 모아 자체 방식으로 순위를 매긴 참고용 정보예요. 키워드를 누르면 네이버 뉴스 검색으로 이동합니다.</p>
+      <p class="foot">각 소스의 공개 순위·공식 API(유튜브 인기 등) 데이터를 모아 자체 방식으로 순위를 매긴 참고용 정보예요. 키워드에 마우스를 올리면 출처·데이터 유형·수집 시각을 볼 수 있고, 누르면 네이버 뉴스 검색으로 이동합니다.</p>
     </section>
   </main>
 </div>
@@ -169,7 +169,12 @@ a{color:inherit; text-decoration:none}
 <script>
 (function(){
   'use strict';
-  var SRC_LABEL = {google:'구글 트렌드', x:'X', naver:'네이버 뉴스', daum:'다음 뉴스'};
+  var SRC_LABEL = {google:'구글 트렌드', x:'X', naver:'네이버 뉴스', daum:'다음 뉴스', youtube:'유튜브 인기', ncp_news:'네이버 뉴스 검색'};
+
+  function srcLabel(id){
+    var s = state.data && state.data.sources && state.data.sources[id];
+    return (s && s.label) || SRC_LABEL[id] || id;
+  }
   var state = {data:null, sector:'all', expanded:false, error:false};
 
   var railEl = document.getElementById('rail');
@@ -275,8 +280,19 @@ a{color:inherit; text-decoration:none}
 
   function rowHtml(it, idx, showSector){
     var kw = esc(it.kw);
-    var srcTxt = (it.sources || []).map(function(s){ return SRC_LABEL[s] || s; }).join(' · ');
-    var tip = srcTxt ? (srcTxt + (typeof it.score === 'number' ? ' · 점수 ' + it.score : '')) : '';
+    var srcTxt = (it.sources || []).map(function(s){ return srcLabel(s); }).join(' · ');
+    var tipParts = [];
+    if (srcTxt) tipParts.push(srcTxt);
+    var typeTxt = (it.data_types || []).join(' / ');
+    if (typeTxt) tipParts.push(typeTxt);
+    var times = [];
+    (it.sources || []).forEach(function(s){
+      var meta = state.data && state.data.sources && state.data.sources[s];
+      if (meta && meta.collected_at) { var t = hhmm(meta.collected_at); if (t && times.indexOf(t) < 0) times.push(t); }
+    });
+    if (times.length) tipParts.push('수집 ' + times.join('/'));
+    if (typeof it.score === 'number') tipParts.push('점수 ' + it.score);
+    var tip = tipParts.join(' · ');
     var up = it.trend ? '<span class="up" title="지금 상승 중" aria-label="상승">↑</span>' : '';
     var side = badgeHtml(it.n || 1);
     if (showSector && it.sector) side += '<span class="sectag">' + esc(it.sector) + '</span>';
