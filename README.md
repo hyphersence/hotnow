@@ -119,6 +119,7 @@ NOWHOT 조사 문서 10장(데이터 설계 원칙)에 따라 소스별 데이�
 - 축제 블록은 `reference.data_go_kr.festivals`가 없거나 비어 있으면 통째로 숨김(에러 없음). 하단에 출처 한 줄: `한국관광공사 관광정보(참고) · 실시간 인기순위 아님`.
 - 키워드 마우스오버(title)에 출처 라벨(`sources.<id>.label`)·데이터 유형(`data_types`)·수집 시각(`collected_at`)·점수를 표시.
 - 다크 모드 대응, 44px 터치 타깃, Pretendard(로컬에 없으면 시스템 한글 폰트).
+- **PWA(홈 화면에 추가)** — `manifest.json`(name·short_name 키워드탑10, standalone) + `icon-192.png`·`icon-512.png`·`icon-maskable-512.png`·`apple-touch-icon.png`(불꽃 아이콘). 헤더 오른쪽 「📲 홈 화면에 추가」 버튼(`#pwaInstallBtn`): Android Chrome은 `beforeinstallprompt`를 잡아 두었다가 누르면 설치 창을 띄우고, iOS Safari 등 미지원·프롬프트 없음은 토스트로 「공유 버튼 → 홈 화면에 추가」/「크롬 ⋮ 메뉴 → 홈 화면에 추가」를 안내, standalone 실행 중이면 버튼 숨김, `appinstalled` 뒤 「홈 화면에 추가했어요」 토스트.
 
 ## 면책
 

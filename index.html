@@ -7,6 +7,13 @@
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta name="description" content="여러 플랫폼에 동시에 뜬 핫키워드 TOP 10을 모아 보여 주는 실시간 순위 — 키워드탑10">
 <title>키워드탑10 — 지금 뜨는 핫키워드</title>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="키워드탑10">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -15,6 +22,7 @@
   --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
   --key:#000000; --on-key:#FFFFFF;
   --hot:#D92D20; --hot-soft:#FEECEB;
+  --line:rgba(0,0,0,.13);
   --r-card:20px; --r-sm:12px;
 }
 @media (prefers-color-scheme: dark){
@@ -23,6 +31,7 @@
     --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
     --key:#F4F5F7; --on-key:#111214;
     --hot:#FF7A70; --hot-soft:rgb(255 122 112 / .16);
+    --line:rgba(255,255,255,.16);
   }
 }
 *{box-sizing:border-box}
@@ -42,7 +51,30 @@ a{color:inherit; text-decoration:none}
 /* ── header ─────────────────────────────── */
 .top{padding:2px 4px 12px}
 @media (min-width:760px){ .top{padding:0 2px 20px} }
-.top h1{margin:0; font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; text-wrap:balance}
+.top-row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.top h1{margin:0; min-width:0; font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; text-wrap:balance}
+/* 홈 화면에 추가 (PWA 설치) 버튼 */
+.install-btn{
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:44px; padding:6px 13px; border-radius:999px;
+  border:1.5px solid var(--line); background:var(--card); color:var(--text);
+  font:inherit; font-size:12.5px; font-weight:750; line-height:1.1; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.install-btn[hidden]{display:none}
+@media (hover:hover){ .install-btn:hover{border-color:var(--hot); color:var(--hot)} }
+.install-btn:active{transform:translateY(1px)}
+.install-btn:focus-visible{outline:3px solid var(--hot); outline-offset:2px}
+@media (min-width:760px){ .install-btn{font-size:13px; padding:6px 14px} }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom, 0px));
+  transform:translate(-50%, 16px); background:var(--text); color:var(--ground);
+  padding:11px 18px; border-radius:999px; font-weight:700; font-size:13.5px;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:90;
+  max-width:92vw; width:max-content; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
 @media (min-width:760px){ .top h1{font-size:32px} }
 .tagline{margin:6px 0 0; font-size:13px; color:var(--quiet); line-height:1.45; text-wrap:balance}
 @media (min-width:760px){ .tagline{font-size:14.5px} }
@@ -136,7 +168,10 @@ a{color:inherit; text-decoration:none}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>키워드탑10</h1>
+    <div class="top-row">
+      <h1>키워드탑10</h1>
+      <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="홈 화면에 추가">📲 홈 화면에 추가</button>
+    </div>
     <p class="tagline">지금 사람들이 찾는 핫키워드 — 여러 플랫폼에 동시에 뜬 게 진짜 키워드</p>
     <p class="meta">
       <span id="updated">불러오는 중…</span>
@@ -165,6 +200,7 @@ a{color:inherit; text-decoration:none}
     <p class="fest-src" id="fest-src"></p>
   </section>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -347,6 +383,60 @@ a{color:inherit; text-decoration:none}
   setInterval(renderUpdated, 30000);
   setInterval(load, 300000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+})();
+</script>
+<script>
+/* ===== 홈 화면에 추가 (PWA 설치) =====
+   Android Chrome: beforeinstallprompt를 잡아 두었다가 버튼을 누를 때 네이티브 설치 창을 띄운다.
+   iOS Safari 등 미지원: 1줄 토스트(공유 버튼 → 홈 화면에 추가)만 띄운다.
+   이미 홈 화면에서 실행 중(standalone)이면 버튼을 숨긴다. */
+(function(){
+  'use strict';
+  var btn = document.getElementById('pwaInstallBtn');
+  var toastEl = document.getElementById('toast');
+  if (!btn) return;
+  var deferred = null;
+  var toastTimer = null;
+  function toast(msg, ms){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2600);
+  }
+  function isStandalone(){
+    try{
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches)) return true;
+    }catch(e){}
+    return false;
+  }
+  if (isStandalone()) btn.hidden = true;
+  window.addEventListener('beforeinstallprompt', function(ev){
+    try{ ev.preventDefault(); }catch(e){}
+    deferred = ev;
+    btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null;
+    btn.hidden = true;
+    toast('홈 화면에 추가했어요');
+  });
+  btn.addEventListener('click', function(){
+    if (deferred) {
+      try {
+        var p = deferred.prompt();
+        deferred = null;
+        if (p && p.then) p.then(function(){}, function(){});
+      } catch(e) { deferred = null; }
+      return;
+    }
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
+    if (isIOS) toast('공유 버튼 → 홈 화면에 추가', 3200);
+    else if (/Android/i.test(ua)) toast('크롬 ⋮ 메뉴 → 홈 화면에 추가', 3200);
+    else toast('브라우저 메뉴 → 홈 화면에 추가', 3200);
+  });
 })();
 </script>
 </body>
