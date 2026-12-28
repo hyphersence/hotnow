@@ -954,6 +954,9 @@ def fetch_ncp_news(client_id: str, client_secret: str, queries: list, display: i
 # 공공데이터포털 한국관광공사_국문 관광정보 서비스_GW — 키워드 검색 조회
 # https://www.data.go.kr/data/15101578/openapi.do  (apis.data.go.kr/B551011/KorService2/...)
 DATA_GO_KR_TOUR_SEARCH_URL = "https://apis.data.go.kr/B551011/KorService2/searchKeyword2"
+DATA_GO_KR_TOUR_FESTIVAL_URL = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
+# 뉴스 시드 키워드는 관광지·행사와 잘 안 겹쳐 매칭이 0건이기 쉬워서, 관광 쪽 기본 검색어를 둔다.
+DATA_GO_KR_FALLBACK_KEYWORDS = ("축제", "여행", "관광")
 
 
 def _data_go_kr_service_key(key: str) -> str:
@@ -981,6 +984,34 @@ def fetch_data_go_kr(service_key: str, keyword: str, num_rows: int = 10, timeout
     titles = [clean_kw(it.get("title") or "") for it in items if it.get("title")]
     total = int(body.get("totalCount") or 0)
     return total, titles[:5]
+
+
+def fetch_data_go_kr_festivals(service_key: str, start_date: str, num_rows: int = 8, timeout: int = 25):
+    """TourAPI searchFestival2 — start_date(YYYYMMDD) 이후 진행 중인 행사·축제 목록(참고용)."""
+    qs = urllib.parse.urlencode({
+        "numOfRows": num_rows, "pageNo": 1, "MobileOS": "ETC", "MobileApp": "NOWHOT",
+        "_type": "json", "eventStartDate": start_date, "arrange": "C",
+    })
+    url = DATA_GO_KR_TOUR_FESTIVAL_URL + "?serviceKey=" + _data_go_kr_service_key(service_key) + "&" + qs
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    body = ((payload or {}).get("response") or {}).get("body") or {}
+    items = (body.get("items") or {}).get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    out = []
+    for it in items:
+        title = clean_kw(it.get("title") or "")
+        if not title:
+            continue
+        out.append({
+            "title": title,
+            "start": it.get("eventstartdate") or "",
+            "end": it.get("eventenddate") or "",
+            "addr": clean_kw(it.get("addr1") or ""),
+        })
+    return out[:8]
 
 
 # ---------------------------------------------------------------------------
@@ -1546,8 +1577,19 @@ def adapter_data_go_kr(ctx):
         if total:
             rows.append({"kw": kw, "total": total, "samples": samples[:3]})
     if not rows:
-        raise ValueError("data.go.kr: no tourism matches for seeds")
-    return {"reference": {"items": rows, "data_type": SOURCE_META["data_go_kr"]["data_type"]}, "n": len(rows)}
+        # 뉴스 키워드로는 관광 정보가 0건이면 관광 기본 검색어로 대신 찾는다.
+        for kw in DATA_GO_KR_FALLBACK_KEYWORDS:
+            total, samples = fetch_data_go_kr(key, kw)
+            if total:
+                rows.append({"kw": kw, "total": total, "samples": samples[:3]})
+    festivals = []
+    try:
+        festivals = fetch_data_go_kr_festivals(key, datetime.now(KST).strftime("%Y%m%d"))
+    except Exception as e:  # 행사 검색은 실패해도 나머지 참고 데이터는 남긴다
+        print(f"[warn] data_go_kr festivals skipped: {e}", file=sys.stderr)
+    if not rows and not festivals:
+        raise ValueError("data.go.kr: no tourism matches for seeds or festival list")
+    return {"reference": {"items": rows, "festivals": festivals, "data_type": SOURCE_META["data_go_kr"]["data_type"]}, "n": len(rows) + len(festivals)}
 
 
 # 어댑터 표 — 앞의 4개 공개 페이지 소스는 키 없이 항상 켜지고, 뒤의 3개는 키가 있을 때만 켜진다.
