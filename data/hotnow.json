@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T21:13:49+09:00",
+ "updated_at": "2026-12-30T22:13:42+09:00",
  "schema_version": 2,
  "sources_ok": [
   "google",
@@ -18,17 +18,17 @@
    "access": "public_page",
    "role": "ranking",
    "provides": "rank",
-   "collected_at": "2026-12-30T21:13:27+09:00"
+   "collected_at": "2026-12-30T22:13:21+09:00"
   },
   "x": {
    "label": "X 한국",
-   "n": 49,
+   "n": 50,
    "data_type": "실시간 트렌드",
    "origin": "trends24.in/korea (X 트렌드 미러) · https://trends24.in/korea/",
    "access": "public_page",
    "role": "ranking",
    "provides": "rank",
-   "collected_at": "2026-12-30T21:13:27+09:00"
+   "collected_at": "2026-12-30T22:13:21+09:00"
   },
   "naver": {
    "label": "네이버 뉴스",
@@ -38,7 +38,7 @@
    "access": "public_page",
    "role": "ranking",
    "provides": "headline",
-   "collected_at": "2026-12-30T21:13:36+09:00"
+   "collected_at": "2026-12-30T22:13:30+09:00"
   },
   "daum": {
    "label": "다음 뉴스",
@@ -48,27 +48,27 @@
    "access": "public_page",
    "role": "ranking",
    "provides": "rank+headline",
-   "collected_at": "2026-12-30T21:13:37+09:00"
+   "collected_at": "2026-12-30T22:13:32+09:00"
   },
   "youtube": {
    "label": "유튜브 인기",
-   "n": 50,
+   "n": 49,
    "data_type": "인기 콘텐츠(인기 동영상 제목)",
    "origin": "YouTube Data API v3 videos.list chart=mostPopular regionCode=KR",
    "access": "official_api",
    "role": "ranking",
    "provides": "headline",
-   "collected_at": "2026-12-30T21:13:37+09:00"
+   "collected_at": "2026-12-30T22:13:32+09:00"
   },
   "ncp_news": {
    "label": "네이버 뉴스 검색",
-   "n": 500,
+   "n": 499,
    "data_type": "뉴스 언급(뉴스 검색 결과)",
    "origin": "NAVER API HUB GET /search/v1/news · https://naverapihub.apigw.ntruss.com",
    "access": "official_api",
    "role": "ranking",
    "provides": "headline",
-   "collected_at": "2026-12-30T21:13:44+09:00"
+   "collected_at": "2026-12-30T22:13:38+09:00"
   },
   "data_go_kr": {
    "label": "한국관광공사",
@@ -78,115 +78,24 @@
    "access": "official_api",
    "role": "reference",
    "provides": "reference",
-   "collected_at": "2026-12-30T21:13:48+09:00"
+   "collected_at": "2026-12-30T22:13:42+09:00"
   }
  },
  "top": [
   {
-   "kw": "새해 첫곡",
-   "n": 4,
-   "score": 9.18,
-   "sources": [
-    "x",
-    "naver",
-    "daum",
-    "ncp_news"
-   ],
-   "trend": true,
-   "sector": "정치",
-   "ranks": {
-    "x": 16,
-    "naver": 1,
-    "daum": 1,
-    "ncp_news": 1
-   },
-   "data_types": [
-    "실시간 트렌드",
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "실시간 검색어 + 뉴스 언급",
-    "뉴스 언급(뉴스 검색 결과)"
-   ]
-  },
-  {
-   "kw": "탄핵",
-   "n": 3,
-   "score": 7.24,
-   "sources": [
-    "naver",
-    "daum",
-    "ncp_news"
-   ],
-   "trend": false,
-   "sector": "정치",
-   "ranks": {
-    "naver": 1,
-    "daum": 8,
-    "ncp_news": 1
-   },
-   "data_types": [
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "실시간 검색어 + 뉴스 언급",
-    "뉴스 언급(뉴스 검색 결과)"
-   ]
-  },
-  {
-   "kw": "대통령",
-   "n": 3,
-   "score": 7.24,
-   "sources": [
-    "naver",
-    "daum",
-    "ncp_news"
-   ],
-   "trend": false,
-   "sector": "정치",
-   "ranks": {
-    "naver": 1,
-    "daum": 6,
-    "ncp_news": 1
-   },
-   "data_types": [
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "실시간 검색어 + 뉴스 언급",
-    "뉴스 언급(뉴스 검색 결과)"
-   ]
-  },
-  {
    "kw": "AI",
    "n": 3,
-   "score": 7.22,
+   "score": 7.36,
    "sources": [
     "naver",
-    "youtube",
+    "daum",
     "ncp_news"
    ],
    "trend": false,
    "sector": "IT/테크",
    "ranks": {
     "naver": 2,
-    "youtube": 43,
-    "ncp_news": 1
-   },
-   "data_types": [
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "인기 콘텐츠(인기 동영상 제목)",
-    "뉴스 언급(뉴스 검색 결과)"
-   ]
-  },
-  {
-   "kw": "장동혁",
-   "n": 3,
-   "score": 6.52,
-   "sources": [
-    "naver",
-    "daum",
-    "ncp_news"
-   ],
-   "trend": false,
-   "sector": "정치",
-   "ranks": {
-    "naver": 1,
-    "daum": 8,
+    "daum": 3,
     "ncp_news": 1
    },
    "data_types": [
@@ -196,9 +105,75 @@
    ]
   },
   {
-   "kw": "김의겸 사임",
+   "kw": "sbs",
    "n": 3,
-   "score": 6.38,
+   "score": 6.72,
+   "sources": [
+    "google",
+    "naver",
+    "ncp_news"
+   ],
+   "trend": true,
+   "sector": "연예",
+   "ranks": {
+    "google": 5,
+    "naver": 1,
+    "ncp_news": 3
+   },
+   "data_types": [
+    "검색 관심도(급상승 검색어)",
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "후보",
+   "n": 3,
+   "score": 5.9,
+   "sources": [
+    "naver",
+    "daum",
+    "ncp_news"
+   ],
+   "trend": false,
+   "sector": "연예",
+   "ranks": {
+    "naver": 2,
+    "daum": 9,
+    "ncp_news": 9
+   },
+   "data_types": [
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "실시간 검색어 + 뉴스 언급",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "사과",
+   "n": 3,
+   "score": 5.89,
+   "sources": [
+    "naver",
+    "daum",
+    "ncp_news"
+   ],
+   "trend": false,
+   "sector": "연예",
+   "ranks": {
+    "naver": 2,
+    "daum": 9,
+    "ncp_news": 1
+   },
+   "data_types": [
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "실시간 검색어 + 뉴스 언급",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "국회",
+   "n": 3,
+   "score": 4.92,
    "sources": [
     "naver",
     "daum",
@@ -208,8 +183,8 @@
    "sector": "정치",
    "ranks": {
     "naver": 1,
-    "daum": 7,
-    "ncp_news": 31
+    "daum": 4,
+    "ncp_news": 61
    },
    "data_types": [
     "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -218,9 +193,9 @@
    ]
   },
   {
-   "kw": "YTN 최대주주 승인 취소",
+   "kw": "청년",
    "n": 3,
-   "score": 6.36,
+   "score": 4.66,
    "sources": [
     "naver",
     "daum",
@@ -230,8 +205,8 @@
    "sector": "사회",
    "ranks": {
     "naver": 1,
-    "daum": 1,
-    "ncp_news": 15
+    "daum": 5,
+    "ncp_news": 83
    },
    "data_types": [
     "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -240,68 +215,90 @@
    ]
   },
   {
-   "kw": "주호영",
+   "kw": "국힘 좌담회",
    "n": 3,
-   "score": 6.24,
-   "sources": [
-    "google",
-    "naver",
-    "ncp_news"
-   ],
-   "trend": true,
-   "sector": "정치",
-   "ranks": {
-    "google": 5,
-    "naver": 1,
-    "ncp_news": 22
-   },
-   "data_types": [
-    "검색 관심도(급상승 검색어)",
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "뉴스 언급(뉴스 검색 결과)"
-   ]
-  },
-  {
-   "kw": "이정현 검찰 총장",
-   "n": 3,
-   "score": 6.08,
-   "sources": [
-    "google",
-    "naver",
-    "daum"
-   ],
-   "trend": true,
-   "sector": "정치",
-   "ranks": {
-    "google": 10,
-    "naver": 1,
-    "daum": 4
-   },
-   "data_types": [
-    "검색 관심도(급상승 검색어)",
-    "뉴스 언급(많이 본 뉴스 헤드라인)",
-    "실시간 검색어 + 뉴스 언급"
-   ]
-  },
-  {
-   "kw": "반도체",
-   "n": 3,
-   "score": 5.96,
+   "score": 4.57,
    "sources": [
     "naver",
     "daum",
     "ncp_news"
    ],
    "trend": false,
-   "sector": "IT/테크",
+   "sector": "정치",
    "ranks": {
-    "naver": 3,
-    "daum": 3,
-    "ncp_news": 3
+    "naver": 1,
+    "daum": 12,
+    "ncp_news": 71
    },
    "data_types": [
     "뉴스 언급(많이 본 뉴스 헤드라인)",
     "실시간 검색어 + 뉴스 언급",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "연말 선물",
+   "n": 3,
+   "score": 4.48,
+   "sources": [
+    "x",
+    "naver",
+    "ncp_news"
+   ],
+   "trend": true,
+   "sector": "쇼핑",
+   "ranks": {
+    "x": 39,
+    "naver": 2,
+    "ncp_news": 79
+   },
+   "data_types": [
+    "실시간 트렌드",
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "복귀",
+   "n": 3,
+   "score": 4.26,
+   "sources": [
+    "naver",
+    "youtube",
+    "ncp_news"
+   ],
+   "trend": false,
+   "sector": "연예",
+   "ranks": {
+    "naver": 2,
+    "youtube": 21,
+    "ncp_news": 61
+   },
+   "data_types": [
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "인기 콘텐츠(인기 동영상 제목)",
+    "뉴스 언급(뉴스 검색 결과)"
+   ]
+  },
+  {
+   "kw": "크리스마스",
+   "n": 3,
+   "score": 4.08,
+   "sources": [
+    "naver",
+    "youtube",
+    "ncp_news"
+   ],
+   "trend": false,
+   "sector": "쇼핑",
+   "ranks": {
+    "naver": 2,
+    "youtube": 35,
+    "ncp_news": 35
+   },
+   "data_types": [
+    "뉴스 언급(많이 본 뉴스 헤드라인)",
+    "인기 콘텐츠(인기 동영상 제목)",
     "뉴스 언급(뉴스 검색 결과)"
    ]
   }
@@ -313,33 +310,9 @@
    "emoji": "🏛️",
    "items": [
     {
-     "kw": "새해 첫곡",
-     "n": 4,
-     "score": 9.18,
-     "sources": [
-      "x",
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": true,
-     "ranks": {
-      "x": 16,
-      "naver": 1,
-      "daum": 1,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "실시간 트렌드",
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "탄핵",
+     "kw": "국회",
      "n": 3,
-     "score": 7.24,
+     "score": 4.92,
      "sources": [
       "naver",
       "daum",
@@ -348,124 +321,19 @@
      "trend": false,
      "ranks": {
       "naver": 1,
-      "daum": 8,
-      "ncp_news": 1
+      "daum": 4,
+      "ncp_news": 61
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
       "실시간 검색어 + 뉴스 언급",
       "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "대통령",
-     "n": 3,
-     "score": 7.24,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 6,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "장동혁",
-     "n": 3,
-     "score": 6.52,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 8,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "김의겸 사임",
-     "n": 3,
-     "score": 6.38,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 7,
-      "ncp_news": 31
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "주호영",
-     "n": 3,
-     "score": 6.24,
-     "sources": [
-      "google",
-      "naver",
-      "ncp_news"
-     ],
-     "trend": true,
-     "ranks": {
-      "google": 5,
-      "naver": 1,
-      "ncp_news": 22
-     },
-     "data_types": [
-      "검색 관심도(급상승 검색어)",
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "이정현 검찰 총장",
-     "n": 3,
-     "score": 6.08,
-     "sources": [
-      "google",
-      "naver",
-      "daum"
-     ],
-     "trend": true,
-     "ranks": {
-      "google": 10,
-      "naver": 1,
-      "daum": 4
-     },
-     "data_types": [
-      "검색 관심도(급상승 검색어)",
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급"
      ]
     },
     {
      "kw": "국힘 좌담회",
      "n": 3,
-     "score": 5.87,
+     "score": 4.57,
      "sources": [
       "naver",
       "daum",
@@ -474,8 +342,8 @@
      "trend": false,
      "ranks": {
       "naver": 1,
-      "daum": 5,
-      "ncp_news": 5
+      "daum": 12,
+      "ncp_news": 71
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -484,45 +352,147 @@
      ]
     },
     {
-     "kw": "민주당",
-     "n": 3,
-     "score": 5.84,
+     "kw": "취소",
+     "n": 2,
+     "score": 4.69,
      "sources": [
       "naver",
-      "daum",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "daum": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "김민석",
+     "n": 2,
+     "score": 4.64,
+     "sources": [
+      "naver",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
       "naver": 1,
-      "daum": 7,
-      "ncp_news": 10
+      "ncp_news": 46
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
       "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "청년",
-     "n": 3,
-     "score": 5.05,
+     "kw": "한준호",
+     "n": 2,
+     "score": 4.64,
      "sources": [
       "naver",
-      "daum",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
       "naver": 1,
-      "daum": 5,
-      "ncp_news": 27
+      "ncp_news": 70
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
       "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "김의겸 탄핵소추단 사임",
+     "n": 2,
+     "score": 4.61,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "daum": 4
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "대통령",
+     "n": 2,
+     "score": 4.49,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 89
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "장관",
+     "n": 2,
+     "score": 4.49,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "ncp_news": 8
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "장동혁",
+     "n": 2,
+     "score": 4.28,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 20
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "이정현 검찰총장 지명",
+     "n": 2,
+     "score": 4.22,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "daum": 14
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
      ]
     }
    ]
@@ -533,94 +503,70 @@
    "emoji": "📈",
    "items": [
     {
-     "kw": "상승",
-     "n": 3,
-     "score": 5.03,
+     "kw": "임금",
+     "n": 2,
+     "score": 4.41,
      "sources": [
       "naver",
-      "daum",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 4,
-      "daum": 9,
-      "ncp_news": 6
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "증시",
-     "n": 3,
-     "score": 4.14,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4,
-      "daum": 9,
+      "naver": 2,
       "ncp_news": 5
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "삼성전자",
+     "n": 2,
+     "score": 3.95,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 72
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
       "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
      "kw": "코스피",
      "n": 2,
-     "score": 4.49,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "ncp_news": 20
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "하이닉스",
-     "n": 2,
-     "score": 3.8,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "ncp_news": 11
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "주주",
-     "n": 2,
-     "score": 3.67,
+     "score": 3.89,
      "sources": [
       "naver",
       "daum"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2,
+      "naver": 1,
+      "daum": 2
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "주주",
+     "n": 2,
+     "score": 3.79,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
       "daum": 1
      },
      "data_types": [
@@ -631,7 +577,7 @@
     {
      "kw": "증권사",
      "n": 2,
-     "score": 3.56,
+     "score": 3.23,
      "sources": [
       "naver",
       "ncp_news"
@@ -639,6 +585,196 @@
      "trend": false,
      "ranks": {
       "naver": 1,
+      "ncp_news": 88
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "세금",
+     "n": 2,
+     "score": 3.14,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 3,
+      "ncp_news": 54
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "에너지",
+     "n": 2,
+     "score": 3.08,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "ncp_news": 18
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "납부",
+     "n": 2,
+     "score": 2.93,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "ncp_news": 62
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "수익",
+     "n": 2,
+     "score": 2.69,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 4,
+      "ncp_news": 47
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "물가",
+     "n": 2,
+     "score": 2.61,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 3,
+      "daum": 6
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "society",
+   "name": "사회",
+   "emoji": "🏘️",
+   "items": [
+    {
+     "kw": "청년",
+     "n": 3,
+     "score": 4.66,
+     "sources": [
+      "naver",
+      "daum",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "daum": 5,
+      "ncp_news": 83
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "새해 첫곡",
+     "n": 2,
+     "score": 4.62,
+     "sources": [
+      "x",
+      "naver"
+     ],
+     "trend": true,
+     "ranks": {
+      "x": 20,
+      "naver": 1
+     },
+     "data_types": [
+      "실시간 트렌드",
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "기부",
+     "n": 2,
+     "score": 4.43,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 16
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "남성",
+     "n": 2,
+     "score": 4.1,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 6
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "엄마",
+     "n": 2,
+     "score": 4.04,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
       "ncp_news": 11
      },
      "data_types": [
@@ -647,9 +783,9 @@
      ]
     },
     {
-     "kw": "매출",
+     "kw": "아빠",
      "n": 2,
-     "score": 3.5,
+     "score": 4.01,
      "sources": [
       "naver",
       "ncp_news"
@@ -665,7 +801,43 @@
      ]
     },
     {
-     "kw": "세종",
+     "kw": "영하",
+     "n": 2,
+     "score": 3.51,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 3,
+      "daum": 6
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "버스",
+     "n": 2,
+     "score": 3.51,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "daum": 3
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "공무원",
      "n": 2,
      "score": 3.44,
      "sources": [
@@ -675,7 +847,7 @@
      "trend": false,
      "ranks": {
       "naver": 2,
-      "ncp_news": 24
+      "ncp_news": 62
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -683,136 +855,9 @@
      ]
     },
     {
-     "kw": "경쟁",
+     "kw": "부모",
      "n": 2,
-     "score": 3.38,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 78
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "금리",
-     "n": 2,
-     "score": 3.35,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 10
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "society",
-   "name": "사회",
-   "emoji": "🏘️",
-   "items": [
-    {
-     "kw": "YTN 최대주주 승인 취소",
-     "n": 3,
-     "score": 6.36,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 1,
-      "ncp_news": 15
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "한파",
-     "n": 3,
-     "score": 4.64,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 6,
-      "ncp_news": 27
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "대학",
-     "n": 3,
-     "score": 4.32,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "daum": 4,
-      "ncp_news": 3
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "시민",
-     "n": 3,
-     "score": 2.55,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 5,
-      "daum": 8,
-      "ncp_news": 75
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "아들",
-     "n": 2,
-     "score": 5.39,
+     "score": 3.41,
      "sources": [
       "naver",
       "ncp_news"
@@ -820,97 +865,7 @@
      "trend": false,
      "ranks": {
       "naver": 2,
-      "ncp_news": 20
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "여성",
-     "n": 2,
-     "score": 4.25,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 33
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "회복",
-     "n": 2,
-     "score": 4.18,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "집회",
-     "n": 2,
-     "score": 3.98,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 3
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "운동",
-     "n": 2,
-     "score": 3.92,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 83
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "합격",
-     "n": 2,
-     "score": 3.86,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 59
+      "ncp_news": 49
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -925,9 +880,30 @@
    "emoji": "🎬",
    "items": [
     {
-     "kw": "사과",
+     "kw": "sbs",
      "n": 3,
-     "score": 5.16,
+     "score": 6.72,
+     "sources": [
+      "google",
+      "naver",
+      "ncp_news"
+     ],
+     "trend": true,
+     "ranks": {
+      "google": 5,
+      "naver": 1,
+      "ncp_news": 3
+     },
+     "data_types": [
+      "검색 관심도(급상승 검색어)",
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "후보",
+     "n": 3,
+     "score": 5.9,
      "sources": [
       "naver",
       "daum",
@@ -935,9 +911,9 @@
      ],
      "trend": false,
      "ranks": {
-      "naver": 1,
-      "daum": 4,
-      "ncp_news": 51
+      "naver": 2,
+      "daum": 9,
+      "ncp_news": 9
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -946,30 +922,30 @@
      ]
     },
     {
-     "kw": "MBC 연기대상",
+     "kw": "사과",
      "n": 3,
-     "score": 4.75,
+     "score": 5.89,
      "sources": [
-      "x",
       "naver",
-      "daum"
+      "daum",
+      "ncp_news"
      ],
-     "trend": true,
+     "trend": false,
      "ranks": {
-      "x": 7,
-      "naver": 1,
-      "daum": 8
+      "naver": 2,
+      "daum": 9,
+      "ncp_news": 1
      },
      "data_types": [
-      "실시간 트렌드",
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급"
+      "실시간 검색어 + 뉴스 언급",
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
      "kw": "복귀",
      "n": 3,
-     "score": 4.56,
+     "score": 4.26,
      "sources": [
       "naver",
       "youtube",
@@ -977,9 +953,9 @@
      ],
      "trend": false,
      "ranks": {
-      "naver": 1,
+      "naver": 2,
       "youtube": 21,
-      "ncp_news": 50
+      "ncp_news": 61
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -988,69 +964,27 @@
      ]
     },
     {
-     "kw": "졸업 축하",
-     "n": 3,
-     "score": 4.32,
+     "kw": "결혼",
+     "n": 2,
+     "score": 4.49,
      "sources": [
-      "x",
       "naver",
-      "ncp_news"
-     ],
-     "trend": true,
-     "ranks": {
-      "x": 27,
-      "naver": 4,
-      "ncp_news": 60
-     },
-     "data_types": [
-      "실시간 트렌드",
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "최윤아 감독",
-     "n": 3,
-     "score": 3.55,
-     "sources": [
-      "daum",
-      "youtube",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "daum": 12,
-      "youtube": 5,
-      "ncp_news": 17
+      "naver": 2,
+      "ncp_news": 23
      },
      "data_types": [
-      "실시간 검색어 + 뉴스 언급",
-      "인기 콘텐츠(인기 동영상 제목)",
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
       "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "이재시",
+     "kw": "주우재",
      "n": 2,
-     "score": 4.75,
-     "sources": [
-      "google",
-      "ncp_news"
-     ],
-     "trend": true,
-     "ranks": {
-      "google": 1,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "검색 관심도(급상승 검색어)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "미스터 트롯 4",
-     "n": 2,
-     "score": 4.69,
+     "score": 4.19,
      "sources": [
       "google",
       "ncp_news"
@@ -1058,7 +992,7 @@
      "trend": true,
      "ranks": {
       "google": 2,
-      "ncp_news": 1
+      "ncp_news": 8
      },
      "data_types": [
       "검색 관심도(급상승 검색어)",
@@ -1066,9 +1000,27 @@
      ]
     },
     {
-     "kw": "가수",
+     "kw": "김재원",
      "n": 2,
-     "score": 4.19,
+     "score": 4.13,
+     "sources": [
+      "google",
+      "ncp_news"
+     ],
+     "trend": true,
+     "ranks": {
+      "google": 3,
+      "ncp_news": 16
+     },
+     "data_types": [
+      "검색 관심도(급상승 검색어)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "방송",
+     "n": 2,
+     "score": 3.98,
      "sources": [
       "naver",
       "ncp_news"
@@ -1086,7 +1038,7 @@
     {
      "kw": "배우",
      "n": 2,
-     "score": 4.16,
+     "score": 3.98,
      "sources": [
       "naver",
       "ncp_news"
@@ -1094,7 +1046,7 @@
      "trend": false,
      "ranks": {
       "naver": 1,
-      "ncp_news": 16
+      "ncp_news": 13
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1102,17 +1054,17 @@
      ]
     },
     {
-     "kw": "데이트",
+     "kw": "가수",
      "n": 2,
-     "score": 4.13,
+     "score": 3.74,
      "sources": [
       "naver",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2,
-      "ncp_news": 8
+      "naver": 1,
+      "ncp_news": 77
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1127,9 +1079,45 @@
    "emoji": "⚽",
    "items": [
     {
+     "kw": "디플러스 기아",
+     "n": 2,
+     "score": 4.47,
+     "sources": [
+      "google",
+      "ncp_news"
+     ],
+     "trend": true,
+     "ranks": {
+      "google": 4,
+      "ncp_news": 2
+     },
+     "data_types": [
+      "검색 관심도(급상승 검색어)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "대신",
+     "n": 2,
+     "score": 3.83,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 63
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
      "kw": "교체",
      "n": 2,
-     "score": 3.08,
+     "score": 3.11,
      "sources": [
       "naver",
       "ncp_news"
@@ -1137,7 +1125,7 @@
      "trend": false,
      "ranks": {
       "naver": 2,
-      "ncp_news": 60
+      "ncp_news": 71
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1145,35 +1133,17 @@
      ]
     },
     {
-     "kw": "수술",
+     "kw": "감독",
      "n": 2,
-     "score": 2.93,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "ncp_news": 77
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "레전드",
-     "n": 2,
-     "score": 2.15,
+     "score": 2.42,
      "sources": [
       "youtube",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "youtube": 13,
-      "ncp_news": 72
+      "youtube": 3,
+      "ncp_news": 25
      },
      "data_types": [
       "인기 콘텐츠(인기 동영상 제목)",
@@ -1181,108 +1151,96 @@
      ]
     },
     {
-     "kw": "경기대",
-     "n": 1,
-     "score": 2.22,
+     "kw": "시장",
+     "n": 2,
+     "score": 2.38,
      "sources": [
-      "naver"
+      "naver",
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2
+      "naver": 2,
+      "ncp_news": 48
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "지명",
+     "kw": "선수",
      "n": 1,
-     "score": 1.98,
+     "score": 2.7,
      "sources": [
-      "naver"
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1
+      "ncp_news": 1
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "공격",
+     "kw": "계약",
      "n": 1,
-     "score": 1.86,
+     "score": 2.7,
      "sources": [
-      "naver"
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2
+      "ncp_news": 1
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "경기장",
+     "kw": "LCK",
      "n": 1,
-     "score": 1.8,
+     "score": 2.6,
      "sources": [
-      "naver"
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1
+      "ncp_news": 2
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "수영",
+     "kw": "스포츠 선수",
      "n": 1,
-     "score": 1.8,
+     "score": 2.4,
      "sources": [
-      "naver"
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1
+      "ncp_news": 1
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "직구",
+     "kw": "선수단",
      "n": 1,
-     "score": 1.68,
+     "score": 2.15,
      "sources": [
-      "naver"
+      "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2
+      "ncp_news": 2
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "순위",
-     "n": 1,
-     "score": 1.56,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 3
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     }
    ]
@@ -1295,28 +1253,7 @@
     {
      "kw": "AI",
      "n": 3,
-     "score": 7.22,
-     "sources": [
-      "naver",
-      "youtube",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "youtube": 43,
-      "ncp_news": 1
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "인기 콘텐츠(인기 동영상 제목)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "반도체",
-     "n": 3,
-     "score": 5.96,
+     "score": 7.36,
      "sources": [
       "naver",
       "daum",
@@ -1324,9 +1261,9 @@
      ],
      "trend": false,
      "ranks": {
-      "naver": 3,
+      "naver": 2,
       "daum": 3,
-      "ncp_news": 3
+      "ncp_news": 1
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1335,71 +1272,17 @@
      ]
     },
     {
-     "kw": "삼성",
+     "kw": "전국",
      "n": 2,
-     "score": 3.92,
+     "score": 4.69,
      "sources": [
       "naver",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1,
-      "ncp_news": 28
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "장비",
-     "n": 2,
-     "score": 3.44,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "ncp_news": 28
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "대신",
-     "n": 2,
-     "score": 3.38,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 51
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "전기",
-     "n": 2,
-     "score": 3.38,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 6
+      "naver": 3,
+      "ncp_news": 1
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1409,7 +1292,7 @@
     {
      "kw": "기술",
      "n": 2,
-     "score": 3.23,
+     "score": 2.93,
      "sources": [
       "naver",
       "ncp_news"
@@ -1417,7 +1300,7 @@
      "trend": false,
      "ranks": {
       "naver": 2,
-      "ncp_news": 42
+      "ncp_news": 49
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1425,109 +1308,9 @@
      ]
     },
     {
-     "kw": "갤럭시",
+     "kw": "반도체",
      "n": 2,
-     "score": 2.69,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4,
-      "ncp_news": 26
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "모델",
-     "n": 2,
-     "score": 2.69,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4,
-      "ncp_news": 16
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "서버",
-     "n": 2,
-     "score": 2.15,
-     "sources": [
-      "youtube",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "youtube": 23,
-      "ncp_news": 51
-     },
-     "data_types": [
-      "인기 콘텐츠(인기 동영상 제목)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shopping",
-   "name": "쇼핑",
-   "emoji": "🛒",
-   "items": [
-    {
-     "kw": "크리스마스",
-     "n": 3,
-     "score": 4.08,
-     "sources": [
-      "naver",
-      "youtube",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "youtube": 35,
-      "ncp_news": 52
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "인기 콘텐츠(인기 동영상 제목)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "연말 선물",
-     "n": 2,
-     "score": 3.28,
-     "sources": [
-      "x",
-      "naver"
-     ],
-     "trend": true,
-     "ranks": {
-      "x": 33,
-      "naver": 2
-     },
-     "data_types": [
-      "실시간 트렌드",
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "유출",
-     "n": 2,
-     "score": 3.21,
+     "score": 2.85,
      "sources": [
       "naver",
       "daum"
@@ -1543,21 +1326,217 @@
      ]
     },
     {
-     "kw": "가구",
+     "kw": "모델",
      "n": 2,
-     "score": 3.17,
+     "score": 2.69,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 4,
+      "ncp_news": 69
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "AI 데이터",
+     "n": 1,
+     "score": 2.7,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 1
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "엣지 AI",
+     "n": 1,
+     "score": 2.7,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 1
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "엣지 AI 데이터",
+     "n": 1,
+     "score": 2.7,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 1
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "스타트업",
+     "n": 1,
+     "score": 2.2,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 17
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "AI 강국",
+     "n": 1,
+     "score": 2.2,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 17
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "name": "쇼핑",
+   "emoji": "🛒",
+   "items": [
+    {
+     "kw": "연말 선물",
+     "n": 3,
+     "score": 4.48,
+     "sources": [
+      "x",
+      "naver",
+      "ncp_news"
+     ],
+     "trend": true,
+     "ranks": {
+      "x": 39,
+      "naver": 2,
+      "ncp_news": 79
+     },
+     "data_types": [
+      "실시간 트렌드",
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "크리스마스",
+     "n": 3,
+     "score": 4.08,
+     "sources": [
+      "naver",
+      "youtube",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "youtube": 35,
+      "ncp_news": 35
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "인기 콘텐츠(인기 동영상 제목)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "유출",
+     "n": 2,
+     "score": 3.09,
      "sources": [
       "naver",
       "daum"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1,
-      "daum": 2
+      "naver": 2,
+      "daum": 8
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
       "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "김장",
+     "n": 2,
+     "score": 3.08,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "ncp_news": 93
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "가구",
+     "n": 2,
+     "score": 2.73,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 2,
+      "daum": 7
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "패딩",
+     "n": 2,
+     "score": 2.69,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 4,
+      "ncp_news": 79
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
@@ -1606,36 +1585,6 @@
      ]
     },
     {
-     "kw": "구매",
-     "n": 1,
-     "score": 1.68,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "당첨금",
-     "n": 1,
-     "score": 1.68,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
      "kw": "베개",
      "n": 1,
      "score": 1.68,
@@ -1660,7 +1609,25 @@
     {
      "kw": "김재명 별세",
      "n": 2,
-     "score": 3.67,
+     "score": 4.33,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "daum": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "동서식품",
+     "n": 2,
+     "score": 2.99,
      "sources": [
       "naver",
       "daum"
@@ -1668,7 +1635,7 @@
      "trend": false,
      "ranks": {
       "naver": 2,
-      "daum": 1
+      "daum": 13
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1678,19 +1645,52 @@
     {
      "kw": "노포역",
      "n": 2,
-     "score": 3.09,
+     "score": 2.85,
      "sources": [
       "naver",
       "daum"
      ],
      "trend": false,
      "ranks": {
-      "naver": 1,
+      "naver": 3,
       "daum": 3
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
       "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "음식",
+     "n": 2,
+     "score": 2.15,
+     "sources": [
+      "naver",
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1,
+      "ncp_news": 61
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "커피믹스",
+     "n": 1,
+     "score": 2.52,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
      ]
     },
     {
@@ -1709,24 +1709,9 @@
      ]
     },
     {
-     "kw": "외식",
+     "kw": "커피믹스 개발",
      "n": 1,
-     "score": 1.92,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 3
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "타르트",
-     "n": 1,
-     "score": 1.8,
+     "score": 1.98,
      "sources": [
       "naver"
      ],
@@ -1739,9 +1724,24 @@
      ]
     },
     {
-     "kw": "먹거리",
+     "kw": "커피믹스 개발 김재명",
      "n": 1,
-     "score": 1.68,
+     "score": 1.98,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "동서 동서 식품",
+     "n": 1,
+     "score": 1.86,
      "sources": [
       "naver"
      ],
@@ -1754,60 +1754,15 @@
      ]
     },
     {
-     "kw": "식품",
+     "kw": "동서 식품 명예",
      "n": 1,
-     "score": 1.68,
+     "score": 1.86,
      "sources": [
       "naver"
      ],
      "trend": false,
      "ranks": {
       "naver": 2
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "커피",
-     "n": 1,
-     "score": 1.68,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "커피믹스",
-     "n": 1,
-     "score": 1.62,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "김밥",
-     "n": 1,
-     "score": 1.56,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 3
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)"
@@ -1821,85 +1776,43 @@
    "emoji": "✈️",
    "items": [
     {
-     "kw": "제주",
-     "n": 3,
-     "score": 5.09,
+     "kw": "김다예",
+     "n": 2,
+     "score": 4.65,
      "sources": [
-      "naver",
-      "daum",
+      "google",
       "ncp_news"
      ],
-     "trend": false,
+     "trend": true,
      "ranks": {
-      "naver": 2,
-      "daum": 3,
-      "ncp_news": 27
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "공항",
-     "n": 3,
-     "score": 4.41,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 3,
-      "daum": 7,
+      "google": 1,
       "ncp_news": 2
      },
      "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
+      "검색 관심도(급상승 검색어)",
       "뉴스 언급(뉴스 검색 결과)"
      ]
     },
     {
-     "kw": "강릉",
+     "kw": "제주",
      "n": 2,
-     "score": 3.23,
+     "score": 3.27,
      "sources": [
       "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1,
-      "ncp_news": 62
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "호텔",
-     "n": 2,
-     "score": 3.11,
-     "sources": [
-      "naver",
-      "ncp_news"
+      "daum"
      ],
      "trend": false,
      "ranks": {
       "naver": 2,
-      "ncp_news": 54
+      "daum": 8
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
+      "실시간 검색어 + 뉴스 언급"
      ]
     },
     {
-     "kw": "여수",
+     "kw": "제주도",
      "n": 2,
      "score": 3.05,
      "sources": [
@@ -1909,7 +1822,7 @@
      "trend": false,
      "ranks": {
       "naver": 1,
-      "ncp_news": 48
+      "ncp_news": 85
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -1917,61 +1830,7 @@
      ]
     },
     {
-     "kw": "전주",
-     "n": 2,
-     "score": 2.87,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4,
-      "ncp_news": 56
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "투어",
-     "n": 2,
-     "score": 2.79,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 4,
-      "ncp_news": 5
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "미국",
-     "n": 2,
-     "score": 2.57,
-     "sources": [
-      "naver",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 5,
-      "ncp_news": 16
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "해외",
+     "kw": "디즈니",
      "n": 2,
      "score": 2.57,
      "sources": [
@@ -1989,15 +1848,93 @@
      ]
     },
     {
-     "kw": "여권",
+     "kw": "공항",
+     "n": 2,
+     "score": 2.37,
+     "sources": [
+      "naver",
+      "daum"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 5,
+      "daum": 7
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)",
+      "실시간 검색어 + 뉴스 언급"
+     ]
+    },
+    {
+     "kw": "기내",
      "n": 1,
-     "score": 1.86,
+     "score": 2.15,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 5
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "강릉",
+     "n": 1,
+     "score": 1.98,
      "sources": [
       "naver"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "페스티벌",
+     "n": 1,
+     "score": 1.85,
+     "sources": [
+      "ncp_news"
+     ],
+     "trend": false,
+     "ranks": {
+      "ncp_news": 2
+     },
+     "data_types": [
+      "뉴스 언급(뉴스 검색 결과)"
+     ]
+    },
+    {
+     "kw": "공항서",
+     "n": 1,
+     "score": 1.8,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "여수",
+     "n": 1,
+     "score": 1.8,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)"
@@ -2011,46 +1948,25 @@
    "emoji": "🌍",
    "items": [
     {
-     "kw": "중국",
-     "n": 3,
-     "score": 4.96,
-     "sources": [
-      "naver",
-      "daum",
-      "ncp_news"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 2,
-      "daum": 2,
-      "ncp_news": 38
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "실시간 검색어 + 뉴스 언급",
-      "뉴스 언급(뉴스 검색 결과)"
-     ]
-    },
-    {
-     "kw": "쿠바",
+     "kw": "몽골",
      "n": 2,
-     "score": 4.04,
+     "score": 3.53,
      "sources": [
       "naver",
-      "ncp_news"
+      "daum"
      ],
      "trend": false,
      "ranks": {
       "naver": 1,
-      "ncp_news": 13
+      "daum": 2
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
-      "뉴스 언급(뉴스 검색 결과)"
+      "실시간 검색어 + 뉴스 언급"
      ]
     },
     {
-     "kw": "몽골",
+     "kw": "중국",
      "n": 2,
      "score": 3.41,
      "sources": [
@@ -2068,9 +1984,9 @@
      ]
     },
     {
-     "kw": "전쟁",
+     "kw": "특별",
      "n": 2,
-     "score": 3.2,
+     "score": 3.38,
      "sources": [
       "naver",
       "ncp_news"
@@ -2078,7 +1994,7 @@
      "trend": false,
      "ranks": {
       "naver": 1,
-      "ncp_news": 8
+      "ncp_news": 81
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -2086,17 +2002,17 @@
      ]
     },
     {
-     "kw": "파병",
+     "kw": "국경",
      "n": 2,
-     "score": 2.69,
+     "score": 2.57,
      "sources": [
       "naver",
       "ncp_news"
      ],
      "trend": false,
      "ranks": {
-      "naver": 4,
-      "ncp_news": 90
+      "naver": 5,
+      "ncp_news": 83
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)",
@@ -2106,7 +2022,7 @@
     {
      "kw": "트럼프",
      "n": 1,
-     "score": 2.88,
+     "score": 3.06,
      "sources": [
       "naver"
      ],
@@ -2119,7 +2035,22 @@
      ]
     },
     {
-     "kw": "유엔",
+     "kw": "쿠바",
+     "n": 1,
+     "score": 2.52,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "김정은",
      "n": 1,
      "score": 2.16,
      "sources": [
@@ -2134,22 +2065,7 @@
      ]
     },
     {
-     "kw": "유엔 특별",
-     "n": 1,
-     "score": 2.16,
-     "sources": [
-      "naver"
-     ],
-     "trend": false,
-     "ranks": {
-      "naver": 1
-     },
-     "data_types": [
-      "뉴스 언급(많이 본 뉴스 헤드라인)"
-     ]
-    },
-    {
-     "kw": "유엔 특별 보고관",
+     "kw": "미얀마",
      "n": 1,
      "score": 2.16,
      "sources": [
@@ -2166,13 +2082,28 @@
     {
      "kw": "소년 몽골",
      "n": 1,
-     "score": 2.04,
+     "score": 2.16,
      "sources": [
       "naver"
      ],
      "trend": false,
      "ranks": {
-      "naver": 2
+      "naver": 1
+     },
+     "data_types": [
+      "뉴스 언급(많이 본 뉴스 헤드라인)"
+     ]
+    },
+    {
+     "kw": "몽골 불교",
+     "n": 1,
+     "score": 1.98,
+     "sources": [
+      "naver"
+     ],
+     "trend": false,
+     "ranks": {
+      "naver": 1
      },
      "data_types": [
       "뉴스 언급(많이 본 뉴스 헤드라인)"
